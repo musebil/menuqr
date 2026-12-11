@@ -1,12 +1,12 @@
 # MenuQR
 
-Menus QR pour restaurants au Maroc, en français et en arabe, avec commande WhatsApp.
+Catalogues QR génériques pour tout type de commerce au Maroc (restaurants, cafés, boulangeries, salons, boutiques…), en français et en arabe, avec commande WhatsApp.
 
 ## Le service
 
-Un restaurant crée son menu en 2 minutes, obtient un lien et un QR code à poser
+Un commerce crée son catalogue en 2 minutes, obtient un lien et un QR code à poser
 sur ses tables. Le client scanne, choisit ses plats (prix en dirhams), et
-commande directement sur le WhatsApp du restaurant. Aucune application à installer.
+commande directement sur le WhatsApp du commerce. Aucune application à installer.
 
 ## Version 1 (actuelle)
 
@@ -33,7 +33,7 @@ python3 -m http.server 8000
 
 ## Prochaines étapes
 
-1. Comptes restaurants et menus sauvegardés côté serveur
-2. Photos des plats
+1. Comptes commerces et menus sauvegardés côté serveur
+2. Photos des produits et services
 3. Statistiques de scans et de commandes
 4. Offre payante (menu illimité, QR personnalisé, plusieurs établissements)

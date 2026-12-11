@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MenuQR — Menus QR pour restaurants au Maroc</title>
-<meta name="description" content="Créez le menu QR de votre restaurant en français et en arabe, avec commande WhatsApp.">
+<title>MenuQR — Catalogues QR pour tous les commerces au Maroc</title>
+<meta name="description" content="Créez le catalogue QR de votre commerce en français et en arabe, avec commande WhatsApp.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,11 +19,11 @@
 
 <section class="hero">
   <div>
-    <p class="eyebrow" data-i18n="eyebrow">Pour les restaurants du Maroc</p>
-    <h1 data-i18n="heroTitle">Votre menu en QR code, vos commandes sur WhatsApp.</h1>
-    <p class="lead" data-i18n="heroLead">Un menu beau et rapide en français et en arabe. Le client scanne, choisit ses plats, et commande directement sur votre WhatsApp. Sans application à installer.</p>
+    <p class="eyebrow" data-i18n="eyebrow">Pour tous les commerces du Maroc</p>
+    <h1 data-i18n="heroTitle">Votre catalogue en QR code, vos commandes sur WhatsApp.</h1>
+    <p class="lead" data-i18n="heroLead">Un menu beau et rapide en français et en arabe. Le client scanne, choisit ses produits ou services, et commande directement sur votre WhatsApp. Sans application à installer.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="#builder" data-i18n="ctaCreate">Créer mon menu gratuitement</a>
+      <a class="btn primary" href="#builder" data-i18n="ctaCreate">Créer mon catalogue gratuitement</a>
       <a class="btn ghost" href="#demo" data-i18n="ctaDemo">Voir la démo</a>
     </div>
     <ul class="ticks">
@@ -50,15 +50,16 @@
 </section>
 
 <section class="builder" id="builder">
-  <h2 data-i18n="builderTitle">Créez votre menu en 2 minutes</h2>
-  <p data-i18n="builderLead">Remplissez, ajoutez vos plats, puis partagez le lien ou imprimez le QR code pour vos tables.</p>
+  <h2 data-i18n="builderTitle">Créez votre catalogue en 2 minutes</h2>
+  <p data-i18n="builderLead">Remplissez, ajoutez vos produits ou services, puis partagez le lien ou imprimez le QR code pour vos tables.</p>
   <div class="grid">
     <form id="builderForm" class="card">
-      <label><span data-i18n="fName">Nom du restaurant</span><input id="fName" value="Dar Zellij" required></label>
+      <label><span>Type de commerce</span><select id="fType"><option value="restaurant">Restaurant</option><option value="cafe">Café</option><option value="boulangerie">Boulangerie / Pâtisserie</option><option value="salon">Salon de coiffure / Beauté</option><option value="boutique">Boutique</option><option value="autre">Autre commerce</option></select></label>
+      <label><span data-i18n="fName">Nom du commerce</span><input id="fName" value="Dar Zellij" required></label>
       <label><span data-i18n="fCity">Ville et spécialité</span><input id="fCity" value="Casablanca · Cuisine marocaine"></label>
       <label><span data-i18n="fPhone">Numéro WhatsApp (format international)</span><input id="fPhone" value="212600000000" inputmode="numeric"></label>
       <fieldset>
-        <legend data-i18n="fDish">Ajouter un plat</legend>
+        <legend data-i18n="fDish">Ajouter un produit ou service</legend>
         <input id="dishName" placeholder="Tajine de poulet au citron">
         <input id="dishNameAr" placeholder="طاجين الدجاج بالليمون">
         <div class="row">
@@ -70,7 +71,7 @@
             <option value="Boissons">Boissons</option>
           </select>
         </div>
-        <button class="btn ghost" type="button" id="addDish" data-i18n="addDish">+ Ajouter ce plat</button>
+        <button class="btn ghost" type="button" id="addDish" data-i18n="addDish">+ Ajouter</button>
       </fieldset>
       <button class="btn primary" type="submit" data-i18n="generate">Générer mon lien et mon QR code</button>
     </form>
@@ -85,7 +86,7 @@
 </section>
 
 <footer>
-  <p>MenuQR · <span data-i18n="footer">Fait au Maroc, pour les restaurants du Maroc.</span></p>
+  <p>MenuQR · <span data-i18n="footer">Fait au Maroc, pour tous les commerces du Maroc.</span></p>
 </footer>
 <script src="app.js"></script>
 </body>

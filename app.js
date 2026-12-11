@@ -186,3 +186,34 @@ renderTexts();
 syncBuilder();
 renderMenu();
 refreshShare();
+
+// Modèles génériques par type de commerce
+const TEMPLATES = {
+  cafe: {name:"Café Atlas", city:"Rabat · Café", items:[
+    {name:"Espresso",nameAr:"إسبريسو",desc:"",price:15,cat:"Boissons"},
+    {name:"Café crème",nameAr:"قهوة بالحليب",desc:"",price:18,cat:"Boissons"},
+    {name:"Croissant au beurre",nameAr:"كرواسون",desc:"",price:12,cat:"Viennoiseries"},
+    {name:"Panini poulet",nameAr:"بانيني دجاج",desc:"",price:35,cat:"Snacks"}]},
+  boulangerie: {name:"Boulangerie Yasmine", city:"Agadir · Boulangerie-pâtisserie", items:[
+    {name:"Pain complet",nameAr:"خبز كامل",desc:"",price:8,cat:"Pains"},
+    {name:"Msemen",nameAr:"مسمن",desc:"",price:6,cat:"Pains"},
+    {name:"Corne de gazelle",nameAr:"كعب غزال",desc:"Aux amandes",price:90,cat:"Pâtisseries"},
+    {name:"Gâteau au chocolat",nameAr:"حلوى الشوكولاتة",desc:"La part",price:25,cat:"Pâtisseries"}]},
+  salon: {name:"Salon Lumière", city:"Marrakech · Coiffure et beauté", items:[
+    {name:"Coupe homme",nameAr:"حلاقة رجال",desc:"",price:50,cat:"Coiffure"},
+    {name:"Brushing",nameAr:"براشينغ",desc:"",price:80,cat:"Coiffure"},
+    {name:"Manucure",nameAr:"مانيكير",desc:"",price:70,cat:"Beauté"},
+    {name:"Soin du visage",nameAr:"عناية بالوجه",desc:"45 minutes",price:200,cat:"Beauté"}]},
+  boutique: {name:"Boutique Medina", city:"Fès · Artisanat", items:[
+    {name:"Babouches en cuir",nameAr:"بلغة جلدية",desc:"Fait main",price:180,cat:"Cuir"},
+    {name:"Sac en cuir",nameAr:"حقيبة جلدية",desc:"",price:350,cat:"Cuir"},
+    {name:"Tapis berbère",nameAr:"زربية",desc:"Laine naturelle",price:1200,cat:"Maison"},
+    {name:"Théière en métal argenté",nameAr:"براد",desc:"",price:220,cat:"Maison"}]}
+};
+document.getElementById("fType").addEventListener("change", e => {
+  const tpl = TEMPLATES[e.target.value];
+  if (!tpl) return;
+  menu.name = tpl.name; menu.city = tpl.city; menu.items = structuredClone(tpl.items);
+  cart.clear(); activeCat = "Tout";
+  syncBuilder(); renderMenu(); refreshShare();
+});
