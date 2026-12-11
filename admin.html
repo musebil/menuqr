@@ -199,7 +199,7 @@ function render(){
       + "<td><strong>" + esc(r.name) + "</strong></td>"
       + "<td>" + esc(TYPE_LABELS[r.type] || r.type || "—") + "</td>"
       + "<td>" + esc(r.city || "—") + "</td>"
-      + '<td><a href="r/' + encodeURIComponent(r.slug) + '">/r/' + esc(r.slug) + "</a></td>"
+      + '<td><a href="r.html?' + encodeURIComponent(r.slug) + '">/r.html?' + esc(r.slug) + "</a></td>"
       + '<td><span class="pill pill-' + esc(r.plan) + '">' + esc(r.plan) + "</span></td>"
       + '<td><span class="pill pill-' + esc(r.status) + '">' + esc(r.status) + "</span></td>"
       + "<td>" + esc(r.items) + "</td>"

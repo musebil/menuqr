@@ -256,6 +256,7 @@
     $("createSubmit").disabled = true;
     showMsg($("createMsg"), "Création en cours…", "info");
     try {
+      await ensureProfile();
       var biz = await sb.from("businesses").insert({
         owner_id: currentUser.id, name: name, slug: slug,
         type: $("bizType").value, city: $("bizCity").value.trim() || null,
