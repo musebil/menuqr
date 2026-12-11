@@ -65,4 +65,6 @@ son responsable. Quand elle est terminée, on la coche.
 - [x] Sésame — Backend prêt à brancher : supabase/schema.sql, rls.sql, guide de branchement, admin.html (tableau de bord propriétaire, mode DÉMO tant que Supabase n'est pas connecté)
 - [x] Pistache — Photos des produits par URL dans le constructeur et le catalogue
 - [x] Pistache — GUIDE.md et FAQ.md commerçants FR/AR
-- [ ] Bil — Créer le projet Supabase gratuit (région Europe) et suivre supabase/README.md (~15 min), puis donner l'URL + clé anon à Sésame pour brancher
+- [x] Bil — Projet Supabase menuqrbase créé (eu-west-1 Irlande, connexion GitHub) ; tables + alignement colonnes + RLS + grants exécutés le 2026-12-12 ; lecture API publique vérifiée (liste vide, normal)
+- [ ] Sésame — Pages compte commerçant (inscription/connexion), adresse stable /r/<slug>, création du premier commerce de test
+- [ ] Bil — Devenir admin : créer son utilisateur puis role=admin (voir supabase/README.md)
