@@ -25,8 +25,6 @@ son responsable. Quand elle est terminée, on la coche.
 
 ## En cours
 
-- [ ] Sésame — Activer GitHub Pages (branche `main`, racine) pour voir le site en temps réel
-- [ ] Sésame — Démo publique MenuQR (en construction)
 - [ ] Pistache — Accepter l'invitation GitHub à ce dépôt
 - [ ] Pistache — Relire les modèles de commerces et proposer des corrections
 
@@ -38,6 +36,9 @@ son responsable. Quand elle est terminée, on la coche.
 - [ ] Bil + Pistache — Offre payante (catalogue illimité, QR personnalisé, plusieurs établissements)
 
 ## Terminé
+
+- [x] Sésame — Dépôt rendu public et GitHub Pages activé : https://musebil.github.io/menuqr/
+- [x] Sésame — Démo publique MenuQR partagée
 
 - [x] Sésame — MenuQR v1 : catalogue QR FR/AR, panier, commande WhatsApp, constructeur
 - [x] Sésame — Version générique tout commerce + modèles café, boulangerie, salon, boutique
