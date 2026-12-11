@@ -68,3 +68,9 @@ son responsable. Quand elle est terminée, on la coche.
 - [x] Bil — Projet Supabase menuqrbase créé (eu-west-1 Irlande, connexion GitHub) ; tables + alignement colonnes + RLS + grants exécutés le 2026-12-12 ; lecture API publique vérifiée (liste vide, normal)
 - [ ] Sésame — Pages compte commerçant (inscription/connexion), adresse stable /r/<slug>, création du premier commerce de test
 - [ ] Bil — Devenir admin : créer son utilisateur puis role=admin (voir supabase/README.md)
+
+## International (décidé par Bil le 2026-12-12)
+- [x] Base : businesses.country + currency, WhatsApp international (supabase/international.sql)
+- [ ] Compte/public : choix pays+devise, prix dans la devise du commerce, interface FR/EN/AR
+- [ ] Page d'accueil : wording international (plus seulement Maroc/MAD), choix pays/devise dans le créateur gratuit
+- [ ] Pistache : textes EN + exemples de commerces hors Maroc

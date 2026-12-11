@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte commerçant — MenuQR</title>
+<meta name="description" content="Créez votre compte MenuQR, votre commerce et votre QR code permanent avec adresse stable.">
+<meta name="theme-color" content="#073b45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23073545'/%3E%3Crect x='14' y='14' width='30' height='30' fill='%23f2b879'/%3E%3Crect x='56' y='14' width='30' height='30' fill='%23fff'/%3E%3Crect x='14' y='56' width='30' height='30' fill='%23fff'/%3E%3Crect x='56' y='56' width='13' height='13' fill='%23f2b879'/%3E%3Crect x='73' y='73' width='13' height='13' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .account{max-width:900px;margin:auto;padding:28px 5vw 72px;display:flex;flex-direction:column;gap:22px}
+  .account h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--teal-dark)}
+  .account h2{margin:0;color:var(--teal-dark)}
+  .session-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .session-bar p{margin:0;color:var(--muted)}
+  .auth-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .auth-tabs button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--teal);
+    background:transparent;color:var(--teal);font-weight:700;cursor:pointer;font-size:1rem}
+  .auth-tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
+  .msg{border-radius:12px;padding:12px 16px;display:none}
+  .msg.show{display:block}
+  .msg.error{background:#fdecea;color:#8c1d18;border:1px solid #f3c2bd}
+  .msg.ok{background:#e3f4e8;color:#14532d;border:1px solid #b7dfc2}
+  .msg.info{background:#fff7e8;color:#7a4a12;border:1px solid #f0dcb4}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-grid .full{grid-column:1/-1}
+  @media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .help{color:var(--muted);font-size:.9rem;font-weight:400}
+  .slug-state{font-size:.92rem;font-weight:600}
+  .slug-state.free{color:#177245}.slug-state.taken{color:#b3261e}
+  .biz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .biz{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .biz h3{margin:0;color:var(--teal-dark)}
+  .biz img.qr{width:160px;height:160px;border:1px solid var(--line);border-radius:12px}
+  .badge{background:#e3f4e8;color:#177245;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700}
+  .badge.off{background:#fdecea;color:#8c1d18}
+  .biz .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .biz .actions .btn{padding:10px 14px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">Menu<span class="brand-mark">QR</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">← Retour à l'accueil</a>
+  </nav>
+</header>
+
+<main class="account">
+  <div>
+    <p class="eyebrow">Espace commerçant</p>
+    <h1>Mon compte MenuQR</h1>
+    <p class="lead">Créez votre commerce une fois : votre QR code reste le même pour toujours,
+      et vous modifiez vos prix quand vous voulez.</p>
+  </div>
+
+  <div id="globalMsg" class="msg" role="status" aria-live="polite"></div>
+
+  <!-- État de session -->
+  <section class="card session-bar" id="sessionCard" hidden>
+    <p>Connecté en tant que <strong id="sessionEmail"></strong></p>
+    <button class="btn ghost" id="logoutBtn" type="button">Se déconnecter</button>
+  </section>
+
+  <!-- Connexion / inscription -->
+  <section class="card" id="authCard" aria-labelledby="authTitle">
+    <h2 id="authTitle">Connexion</h2>
+    <div class="auth-tabs" role="tablist" aria-label="Connexion ou inscription">
+      <button type="button" id="tabLogin" role="tab" aria-selected="true">J'ai déjà un compte</button>
+      <button type="button" id="tabSignup" role="tab" aria-selected="false">Créer un compte</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="form-grid">
+        <label class="full" for="authEmail">Adresse email
+          <input id="authEmail" name="email" type="email" autocomplete="email" required
+                 placeholder="vous@exemple.ma">
+        </label>
+        <label class="full" for="authPassword">Mot de passe
+          <input id="authPassword" name="password" type="password" required minlength="6"
+                 autocomplete="current-password" placeholder="6 caractères minimum">
+          <span class="help" id="passwordHelp">Utilisez un mot de passe que vous n'utilisez pas ailleurs.</span>
+        </label>
+      </div>
+      <p><button class="btn primary" id="authSubmit" type="submit">Se connecter</button></p>
+    </form>
+    <div id="authMsg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
+
+  <!-- Créer un commerce -->
+  <section class="card" id="createCard" hidden aria-labelledby="createTitle">
+    <h2 id="createTitle">Créer mon commerce</h2>
+    <p class="help" id="importNote"></p>
+    <form id="createForm" novalidate>
+      <div class="form-grid">
+        <label for="bizName">Nom du commerce *
+          <input id="bizName" name="name" type="text" required maxlength="80"
+                 placeholder="Ex. : Café Atlas">
+        </label>
+        <label for="bizType">Type de commerce
+          <select id="bizType" name="type">
+            <option value="restaurant">Restaurant</option>
+            <option value="cafe">Café</option>
+            <option value="boulangerie">Boulangerie / pâtisserie</option>
+            <option value="salon">Salon de coiffure / beauté</option>
+            <option value="boutique">Boutique</option>
+            <option value="autre" selected>Autre commerce</option>
+          </select>
+        </label>
+        <label for="bizCity">Ville
+          <input id="bizCity" name="city" type="text" maxlength="60" placeholder="Ex. : Casablanca">
+        </label>
+        <label for="bizCountry">Pays
+          <select id="bizCountry" name="country">
+            <option value="MA" data-dial="212" selected>Maroc (+212)</option>
+            <option value="FR" data-dial="33">France (+33)</option>
+            <option value="BE" data-dial="32">Belgique (+32)</option>
+            <option value="CH" data-dial="41">Suisse (+41)</option>
+            <option value="CA" data-dial="1">Canada (+1)</option>
+            <option value="DZ" data-dial="213">Algérie (+213)</option>
+            <option value="TN" data-dial="216">Tunisie (+216)</option>
+            <option value="SN" data-dial="221">Sénégal (+221)</option>
+            <option value="CI" data-dial="225">Côte d'Ivoire (+225)</option>
+            <option value="ES" data-dial="34">Espagne (+34)</option>
+            <option value="GB" data-dial="44">Royaume-Uni (+44)</option>
+            <option value="US" data-dial="1">États-Unis (+1)</option>
+            <option value="AE" data-dial="971">Émirats arabes unis (+971)</option>
+            <option value="SA" data-dial="966">Arabie saoudite (+966)</option>
+            <option value="XX" data-dial="">Autre pays</option>
+          </select>
+        </label>
+        <label for="bizCurrency">Devise des prix
+          <select id="bizCurrency" name="currency">
+            <option value="MAD" selected>Dirham marocain (MAD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="USD">Dollar américain (USD)</option>
+            <option value="GBP">Livre sterling (GBP)</option>
+            <option value="CHF">Franc suisse (CHF)</option>
+            <option value="CAD">Dollar canadien (CAD)</option>
+            <option value="DZD">Dinar algérien (DZD)</option>
+            <option value="TND">Dinar tunisien (TND)</option>
+            <option value="XOF">Franc CFA (XOF)</option>
+            <option value="AED">Dirham des Émirats (AED)</option>
+            <option value="SAR">Riyal saoudien (SAR)</option>
+          </select>
+        </label>
+        <label for="bizWhatsapp">Numéro WhatsApp des commandes
+          <input id="bizWhatsapp" name="whatsapp" type="tel" inputmode="tel"
+                 autocomplete="tel" placeholder="Ex. : 0612345678 ou +33 6 12 34 56 78">
+          <span class="help">Numéro local (06…) ou international (+indicatif…) acceptés,
+            selon le pays choisi.</span>
+        </label>
+        <label class="full" for="bizSlug">Adresse de votre catalogue *
+          <input id="bizSlug" name="slug" type="text" required maxlength="60"
+                 pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="cafe-atlas"
+                 aria-describedby="slugHelp slugState">
+          <span class="help" id="slugHelp">Votre lien public : <span id="slugPreview">r.html?votre-commerce</span>
+            — minuscules, chiffres et tirets, 3 à 60 caractères.</span>
+          <span class="slug-state" id="slugState" aria-live="polite"></span>
+        </label>
+      </div>
+      <p><button class="btn primary" id="createSubmit" type="submit">Créer mon commerce et mon QR</button></p>
+    </form>
+    <div id="createMsg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
+
+  <!-- Mes commerces -->
+  <section class="card" id="listCard" hidden aria-labelledby="listTitle">
+    <h2 id="listTitle">Mes commerces</h2>
+    <p class="help" id="listEmpty">Vous n'avez pas encore de commerce. Créez le premier ci-dessus.</p>
+    <div class="biz-list" id="bizList"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="compte.js"></script>
+</body>
+</html>
