@@ -16,7 +16,7 @@ const I18N = {
     shareNote:"Imprimez ce QR code et posez-le sur votre comptoir ou vos tables. Le lien contient votre catalogue : aucun compte nécessaire pour cette première version.",
     footer:"Fait au Maroc, pour tous les commerces du Maroc.", all:"Tout", copied:"Lien copié !",
     hello:"Bonjour", iOrder:"je voudrais commander :", total:"Total",
-    searchPlaceholder:"Rechercher un produit ou service…", notePlaceholder:"Note pour la commande (optionnel) : sans piment, à emporter…", noteLabel:"Note", noResults:"Aucun résultat pour cette recherche."
+    fImg:"URL de la photo (optionnel)", imgHelp:"Collez le lien direct d'une image déjà en ligne. Laissez vide si vous n'en avez pas.", imgWarnLong:"Attention : cette URL de photo est très longue, elle alourdira le lien et le QR code. Préférez un lien court.", imgWarnInvalid:"Cette URL de photo n'est pas valide (http/https) : elle sera ignorée.", searchPlaceholder:"Rechercher un produit ou service…", notePlaceholder:"Note pour la commande (optionnel) : sans piment, à emporter…", noteLabel:"Note", noResults:"Aucun résultat pour cette recherche."
   },
   ar: {
     navDemo:"تجربة", navBuilder:"أنشئ قائمتي", eyebrow:"لجميع المحلات بالمغرب",
@@ -33,7 +33,7 @@ const I18N = {
     shareNote:"اطبع هذا الرمز وضعه على طاولاتك. الرابط يحتوي على قائمتك: لا حساب ضروري في هذه النسخة الأولى.",
     footer:"صنع في المغرب، لجميع المحلات بالمغرب.", all:"الكل", copied:"تم نسخ الرابط!",
     hello:"السلام عليكم", iOrder:"أريد أن أطلب:", total:"المجموع",
-    searchPlaceholder:"ابحث عن منتج أو خدمة…", notePlaceholder:"ملاحظة للطلب (اختياري): بدون حار، للذهاب…", noteLabel:"ملاحظة", noResults:"لا توجد نتائج لهذا البحث."
+    fImg:"رابط الصورة (اختياري)", imgHelp:"الصق الرابط المباشر لصورة موجودة على الإنترنت، أو اتركه فارغاً.", imgWarnLong:"تنبيه: رابط الصورة طويل جداً وسيثقل الرابط ورمز QR. يفضل رابط قصير.", imgWarnInvalid:"رابط الصورة غير صالح (http/https) وسيتم تجاهله.", searchPlaceholder:"ابحث عن منتج أو خدمة…", notePlaceholder:"ملاحظة للطلب (اختياري): بدون حار، للذهاب…", noteLabel:"ملاحظة", noResults:"لا توجد نتائج لهذا البحث."
   }
 };
 
@@ -72,6 +72,14 @@ function validPrice(value) {
   const price = Number(value);
   return Number.isFinite(price) && price >= 0 ? price : null;
 }
+function validImgUrl(value) {
+  const url = String(value || "").trim();
+  if (!url) return "";
+  try {
+    const parsed = new URL(url);
+    return (parsed.protocol === "http:" || parsed.protocol === "https:") ? url : "";
+  } catch (e) { return ""; }
+}
 function sanitizeMenu(raw) {
   const base = structuredClone(DEFAULT_MENU);
   if (!raw || typeof raw !== "object") return base;
@@ -81,13 +89,18 @@ function sanitizeMenu(raw) {
     city: String(raw.city || ""),
     phone: cleanPhone(raw.phone) || base.phone,
     items: items
-      .map(i => ({
-        name: String(i && i.name || "").trim(),
-        nameAr: String(i && i.nameAr || "").trim(),
-        desc: String(i && i.desc || "").trim(),
-        price: validPrice(i && i.price),
-        cat: String(i && i.cat || "Divers").trim() || "Divers"
-      }))
+      .map(i => {
+        const item = {
+          name: String(i && i.name || "").trim(),
+          nameAr: String(i && i.nameAr || "").trim(),
+          desc: String(i && i.desc || "").trim(),
+          price: validPrice(i && i.price),
+          cat: String(i && i.cat || "Divers").trim() || "Divers"
+        };
+        const img = validImgUrl(i && i.img);
+        if (img) item.img = img;
+        return item;
+      })
       .filter(i => i.name && i.price !== null)
   };
 }
@@ -199,11 +212,21 @@ function renderMenu() {
       const row = document.createElement("div");
       row.className = "item";
       const label = lang === "ar" && item.nameAr ? item.nameAr : item.name;
-      row.innerHTML = `<div><h3></h3><p></p></div>
-        <div style="display:flex;align-items:center;gap:10px">
+      row.innerHTML = `<div class="item-text"><h3></h3><p></p></div>
+        <div class="item-side">
           <span class="price">${item.price} MAD</span>
           <button class="add" aria-label="+">+</button>
         </div>`;
+      if (item.img) {
+        const thumb = document.createElement("img");
+        thumb.className = "item-thumb";
+        thumb.src = item.img;
+        thumb.alt = label;
+        thumb.loading = "lazy";
+        thumb.onerror = () => thumb.remove();
+        row.classList.add("has-thumb");
+        row.prepend(thumb);
+      }
       row.querySelector("h3").textContent = label;
       row.querySelector("p").textContent = item.desc || "";
       row.querySelector(".add").onclick = () => {
@@ -295,8 +318,18 @@ function syncBuilder() {
 
 document.getElementById("langToggle").onclick = () => {
   lang = lang === "fr" ? "ar" : "fr";
-  renderTexts(); renderMenu();
+  renderTexts(); renderMenu(); updateImgWarning();
 };
+
+function updateImgWarning() {
+  const input = document.getElementById("dishImg");
+  const warn = document.getElementById("dishImgWarn");
+  if (!input || !warn) return;
+  const value = input.value.trim();
+  warn.textContent = !value ? "" : (!validImgUrl(value) ? t("imgWarnInvalid") : (value.length > 300 ? t("imgWarnLong") : ""));
+  warn.hidden = !warn.textContent;
+}
+document.getElementById("dishImg").addEventListener("input", updateImgWarning);
 
 document.getElementById("addDish").onclick = () => {
   const name = document.getElementById("dishName").value.trim();
@@ -305,16 +338,21 @@ document.getElementById("addDish").onclick = () => {
     document.getElementById("dishPrice").focus();
     return;
   }
-  menu.items.push({
+  const newItem = {
     name,
     nameAr: document.getElementById("dishNameAr").value.trim(),
     desc: "",
     price,
     cat: document.getElementById("dishCat").value
-  });
+  };
+  const img = validImgUrl(document.getElementById("dishImg").value);
+  if (img) newItem.img = img;
+  menu.items.push(newItem);
   document.getElementById("dishName").value = "";
   document.getElementById("dishNameAr").value = "";
   document.getElementById("dishPrice").value = "";
+  document.getElementById("dishImg").value = "";
+  updateImgWarning();
   activeCat = "Tout";
   renderMenu(); refreshShare(); saveMenuToStorage();
 };

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MenuQR — Tableau de bord propriétaire</title>
+<script>
+  /* Configuration Supabase — à remplir par Bil (voir supabase/README.md).
+     url     : Project URL  (https://<projet>.supabase.co)
+     anonKey : clé "anon / public" (publique par conception, protégée par RLS)
+     NE JAMAIS mettre la clé service_role ici. */
+  window.MENUQR_SUPABASE = { url: "", anonKey: "" };
+</script>
+<style>
+  :root{
+    --teal:#073b45; --teal2:#0b6e7d; --terra:#c96f3b; --sand:#faf3e7;
+    --sand2:#fdf6ea; --border:#e7dcc8; --ink:#1d2426; --muted:#667275;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:var(--sand);color:var(--ink)}
+  header{background:var(--teal);color:#fff;padding:1rem 1.25rem;
+         display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
+  header h1{font-size:1.25rem;margin:0}
+  header .sub{color:#bcd6da;font-size:.9rem}
+  .badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;
+         font-size:.8rem;font-weight:700;vertical-align:middle}
+  .badge-demo{background:var(--terra);color:#fff}
+  .badge-live{background:#177245;color:#fff}
+  main{max-width:1100px;margin:0 auto;padding:1.25rem}
+  .notice{background:#fff4e0;border:1px solid #f2b879;border-radius:12px;
+          padding:1rem 1.25rem;margin-bottom:1rem;line-height:1.5}
+  .notice.error{background:#fdecec;border-color:#e5a3a3}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+         gap:.75rem;margin-bottom:1rem}
+  .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1rem}
+  .card .num{font-size:1.7rem;font-weight:800;color:var(--teal)}
+  .card .lbl{color:var(--muted);font-size:.85rem}
+  .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem;align-items:center}
+  .toolbar input[type=search],.toolbar select,.toolbar input[type=password]{
+    padding:.65rem .9rem;border:1px solid #d8cbb8;border-radius:999px;
+    font-size:1rem;background:#fff;min-height:44px}
+  .toolbar input[type=search]{flex:1 1 220px}
+  button{padding:.65rem 1.1rem;border:0;border-radius:999px;min-height:44px;
+         background:var(--teal2);color:#fff;font-weight:700;cursor:pointer;font-size:.95rem}
+  button.secondary{background:#fff;color:var(--teal);border:1px solid var(--teal2)}
+  .tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:820px}
+  th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--border);font-size:.95rem}
+  th{background:var(--sand2);color:var(--teal);white-space:nowrap}
+  .pill{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:700}
+  .pill-pro{background:#e3f4e8;color:#177245}
+  .pill-gratuit{background:#eee7d8;color:#7a6a55}
+  .pill-actif{background:#e3f4e8;color:#177245}
+  .pill-desactive{background:#fdecec;color:#a33}
+  a{color:var(--teal2)}
+  .empty{padding:2rem;text-align:center;color:var(--muted)}
+  footer{max-width:1100px;margin:0 auto;padding:0 1.25rem 2rem;color:var(--muted);font-size:.85rem}
+  .tokenrow{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem;align-items:center}
+  .tokenrow input{flex:1 1 280px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>MenuQR — Tableau de bord propriétaire <span id="modeBadge" class="badge badge-demo">DÉMO</span></h1>
+    <div class="sub">Liste de tous les menus créés par les commerces avec compte</div>
+  </div>
+  <button id="refreshBtn" type="button">Actualiser</button>
+</header>
+
+<main>
+  <div id="notice" class="notice" hidden></div>
+
+  <div id="tokenRow" class="tokenrow" hidden>
+    <input id="tokenInput" type="password" autocomplete="off"
+           placeholder="Jeton d'accès admin (JWT de session, stocké en sessionStorage uniquement)">
+    <button id="tokenSave" type="button">Connecter</button>
+    <button id="tokenClear" type="button" class="secondary">Oublier le jeton</button>
+  </div>
+
+  <section class="cards" id="statsCards"></section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Rechercher un commerce, une ville, un slug…">
+    <select id="filterPlan">
+      <option value="">Tous les plans</option>
+      <option value="gratuit">Gratuit</option>
+      <option value="pro">Pro</option>
+      <option value="multi">Multi</option>
+    </select>
+    <select id="filterStatus">
+      <option value="">Tous les statuts</option>
+      <option value="actif">Actif</option>
+      <option value="desactive">Désactivé</option>
+    </select>
+    <select id="filterType">
+      <option value="">Tous les types</option>
+      <option value="restaurant">Restaurant</option>
+      <option value="cafe">Café</option>
+      <option value="boulangerie">Boulangerie</option>
+      <option value="salon">Salon</option>
+      <option value="boutique">Boutique</option>
+      <option value="autre">Autre</option>
+    </select>
+    <button id="csvBtn" type="button" class="secondary">Exporter CSV</button>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Commerce</th><th>Type</th><th>Ville</th><th>Adresse</th>
+          <th>Plan</th><th>Statut</th><th>Articles</th>
+          <th>Scans 30 j</th><th>WhatsApp 30 j</th><th>Dernière activité</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="empty" hidden>Aucun commerce ne correspond.</div>
+  </div>
+</main>
+
+<footer>
+  Les menus gratuits sans compte n'apparaissent pas ici : ils vivent dans le
+  QR code, hors serveur. Cette page ne liste que les commerces avec compte.
+</footer>
+
+<script>
+"use strict";
+
+/* ---------- Données de démonstration (backend non connecté) ---------- */
+var DEMO = [
+  {name:"Dar Zellij (DÉMO)", type:"restaurant", city:"Casablanca", slug:"dar-zellij",
+   plan:"pro", status:"actif", items:24, scans30:412, wa30:96, last:"2026-12-11"},
+  {name:"Café Atlas (DÉMO)", type:"cafe", city:"Rabat", slug:"cafe-atlas",
+   plan:"gratuit", status:"actif", items:12, scans30:138, wa30:21, last:"2026-12-10"},
+  {name:"Boulangerie Yasmine (DÉMO)", type:"boulangerie", city:"Agadir", slug:"boulangerie-yasmine",
+   plan:"pro", status:"actif", items:31, scans30:527, wa30:143, last:"2026-12-11"},
+  {name:"Salon Lumière (DÉMO)", type:"salon", city:"Marrakech", slug:"salon-lumiere",
+   plan:"gratuit", status:"actif", items:9, scans30:64, wa30:17, last:"2026-12-08"},
+  {name:"Boutique Medina (DÉMO)", type:"boutique", city:"Fès", slug:"boutique-medina",
+   plan:"gratuit", status:"desactive", items:18, scans30:0, wa30:0, last:"2026-11-27"}
+];
+
+var TYPE_LABELS = {restaurant:"Restaurant", cafe:"Café", boulangerie:"Boulangerie",
+                   salon:"Salon", boutique:"Boutique", autre:"Autre"};
+var rows = [];
+var configured = !!(window.MENUQR_SUPABASE && window.MENUQR_SUPABASE.url && window.MENUQR_SUPABASE.anonKey);
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function norm(s){
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function showNotice(html, isError){
+  var n = document.getElementById("notice");
+  n.innerHTML = html;
+  n.className = "notice" + (isError ? " error" : "");
+  n.hidden = !html;
+}
+
+function filtered(){
+  var q = norm(document.getElementById("search").value.trim());
+  var plan = document.getElementById("filterPlan").value;
+  var status = document.getElementById("filterStatus").value;
+  var type = document.getElementById("filterType").value;
+  return rows.filter(function(r){
+    return (!plan || r.plan === plan)
+        && (!status || r.status === status)
+        && (!type || r.type === type)
+        && (!q || norm([r.name, r.city, r.slug, r.type].join(" ")).indexOf(q) !== -1);
+  });
+}
+
+function render(){
+  var list = filtered();
+  var totalScans = rows.reduce(function(a,r){return a + (r.scans30||0);}, 0);
+  var totalWa = rows.reduce(function(a,r){return a + (r.wa30||0);}, 0);
+  var pro = rows.filter(function(r){return r.plan === "pro" || r.plan === "multi";}).length;
+  var cards = [
+    [rows.length, "Commerces avec compte"],
+    [pro, "Pro / Multi"],
+    [rows.length - pro, "Gratuit"],
+    [totalScans, "Scans (30 j)"],
+    [totalWa, "Clics WhatsApp (30 j)"]
+  ];
+  document.getElementById("statsCards").innerHTML = cards.map(function(c){
+    return '<div class="card"><div class="num">' + esc(c[0]) +
+           '</div><div class="lbl">' + esc(c[1]) + "</div></div>";
+  }).join("");
+
+  document.getElementById("rows").innerHTML = list.map(function(r){
+    return "<tr>"
+      + "<td><strong>" + esc(r.name) + "</strong></td>"
+      + "<td>" + esc(TYPE_LABELS[r.type] || r.type || "—") + "</td>"
+      + "<td>" + esc(r.city || "—") + "</td>"
+      + '<td><a href="r/' + encodeURIComponent(r.slug) + '">/r/' + esc(r.slug) + "</a></td>"
+      + '<td><span class="pill pill-' + esc(r.plan) + '">' + esc(r.plan) + "</span></td>"
+      + '<td><span class="pill pill-' + esc(r.status) + '">' + esc(r.status) + "</span></td>"
+      + "<td>" + esc(r.items) + "</td>"
+      + "<td>" + esc(r.scans30) + "</td>"
+      + "<td>" + esc(r.wa30) + "</td>"
+      + "<td>" + esc(r.last || "—") + "</td>"
+      + "</tr>";
+  }).join("");
+  document.getElementById("empty").hidden = list.length > 0;
+}
+
+function exportCsv(){
+  var head = ["nom","type","ville","slug","plan","statut","articles","scans_30j","whatsapp_30j","derniere_activite"];
+  function cell(v){ return '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"'; }
+  var lines = [head.join(";")].concat(filtered().map(function(r){
+    return [r.name, r.type, r.city, r.slug, r.plan, r.status,
+            r.items, r.scans30, r.wa30, r.last].map(cell).join(";");
+  }));
+  var blob = new Blob(["\ufeff" + lines.join("\n")], {type:"text/csv;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "menuqr-commerces.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Lecture Supabase (PostgREST) ---------- */
+function apiGet(path, token){
+  var cfg = window.MENUQR_SUPABASE;
+  return fetch(cfg.url.replace(/\/+$/,"") + "/rest/v1/" + path, {
+    headers: {
+      "apikey": cfg.anonKey,
+      "Authorization": "Bearer " + (token || cfg.anonKey)
+    }
+  }).then(function(res){
+    if (!res.ok) {
+      return res.text().then(function(t){
+        throw new Error("Supabase " + res.status + " : " + t.slice(0, 200));
+      });
+    }
+    return res.json();
+  });
+}
+
+function loadLive(){
+  var token = sessionStorage.getItem("menuqr.adminToken") || "";
+  var since = new Date(Date.now() - 30*24*3600*1000).toISOString();
+  return Promise.all([
+    apiGet("businesses?select=id,name,slug,type,city,plan,status,last_activity_at,created_at&order=created_at.desc", token),
+    apiGet("catalogues?select=id,business_id", token),
+    apiGet("items?select=catalogue_id", token),
+    apiGet("events?select=business_id,type&created_at=gte." + encodeURIComponent(since), token)
+  ]).then(function(res){
+    var businesses = res[0], catalogues = res[1], items = res[2], events = res[3];
+    var catToBiz = {}, itemCount = {}, scans = {}, wa = {};
+    catalogues.forEach(function(c){ catToBiz[c.id] = c.business_id; });
+    items.forEach(function(i){
+      var b = catToBiz[i.catalogue_id];
+      if (b) itemCount[b] = (itemCount[b] || 0) + 1;
+    });
+    events.forEach(function(e){
+      if (e.type === "scan") scans[e.business_id] = (scans[e.business_id] || 0) + 1;
+      if (e.type === "commande_whatsapp") wa[e.business_id] = (wa[e.business_id] || 0) + 1;
+    });
+    rows = businesses.map(function(b){
+      return {
+        name: b.name, type: b.type, city: b.city, slug: b.slug,
+        plan: b.plan, status: b.status,
+        items: itemCount[b.id] || 0,
+        scans30: scans[b.id] || 0, wa30: wa[b.id] || 0,
+        last: (b.last_activity_at || b.created_at || "").slice(0, 10)
+      };
+    });
+    showNotice(token
+      ? "Connecté à Supabase avec le jeton admin. Données réelles."
+      : "Connecté à Supabase sans jeton admin : seuls les commerces actifs " +
+        "publics sont visibles. Collez le jeton admin pour tout voir.");
+    render();
+  });
+}
+
+function load(){
+  var badge = document.getElementById("modeBadge");
+  if (!configured) {
+    badge.textContent = "DÉMO";
+    badge.className = "badge badge-demo";
+    document.getElementById("tokenRow").hidden = true;
+    rows = DEMO.slice();
+    showNotice("<strong>Backend non connecté.</strong> Les lignes ci-dessous sont des " +
+      "données de <strong>démonstration</strong> pour montrer à quoi ressemblera la liste. " +
+      "Pour brancher le vrai backend : créer le projet Supabase, exécuter " +
+      "<code>supabase/schema.sql</code> puis <code>supabase/rls.sql</code>, et remplir " +
+      "<code>window.MENUQR_SUPABASE</code> en haut de ce fichier " +
+      "(guide pas à pas dans <code>supabase/README.md</code>).");
+    render();
+    return;
+  }
+  badge.textContent = "EN LIGNE";
+  badge.className = "badge badge-live";
+  document.getElementById("tokenRow").hidden = false;
+  showNotice("Chargement depuis Supabase…");
+  loadLive().catch(function(err){
+    rows = [];
+    render();
+    showNotice("<strong>Erreur de connexion à Supabase.</strong> " + esc(err.message) +
+      "<br>Vérifiez l'URL, la clé anon, que le projet n'est pas en pause, " +
+      "et que le jeton admin est frais et correspond à un compte de rôle admin.", true);
+  });
+}
+
+["search","filterPlan","filterStatus","filterType"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", render);
+  document.getElementById(id).addEventListener("change", render);
+});
+document.getElementById("csvBtn").addEventListener("click", exportCsv);
+document.getElementById("refreshBtn").addEventListener("click", load);
+document.getElementById("tokenSave").addEventListener("click", function(){
+  var v = document.getElementById("tokenInput").value.trim();
+  if (v) sessionStorage.setItem("menuqr.adminToken", v);
+  document.getElementById("tokenInput").value = "";
+  load();
+});
+document.getElementById("tokenClear").addEventListener("click", function(){
+  sessionStorage.removeItem("menuqr.adminToken");
+  load();
+});
+
+load();
+</script>
+</body>
+</html>

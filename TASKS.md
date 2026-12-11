@@ -58,6 +58,11 @@ son responsable. Quand elle est terminée, on la coche.
 ## Phase comptes (plan prêt, en attente de validation de Bil)
 
 - [x] Plan backend + tableau de bord propriétaire : voir BACKEND.md (recommandation : Supabase, front inchangé sur GitHub Pages, ~9 jours en 10 étapes)
-- [ ] Bil — Valider le plan et le choix technique
+- [x] Bil — Valider le plan et le choix technique (feu vert le 2026-12-12)
 - [ ] Sésame — Étape 1 à 4 : base, inscription commerce, adresse stable /r/<slug>, QR permanent
 - [ ] Sésame — Étape 7 : tableau de bord propriétaire (liste de tous les menus)
+
+- [x] Sésame — Backend prêt à brancher : supabase/schema.sql, rls.sql, guide de branchement, admin.html (tableau de bord propriétaire, mode DÉMO tant que Supabase n'est pas connecté)
+- [x] Pistache — Photos des produits par URL dans le constructeur et le catalogue
+- [x] Pistache — GUIDE.md et FAQ.md commerçants FR/AR
+- [ ] Bil — Créer le projet Supabase gratuit (région Europe) et suivre supabase/README.md (~15 min), puis donner l'URL + clé anon à Sésame pour brancher

@@ -103,6 +103,9 @@
             <option value="Boissons">Boissons</option>
           </select>
         </div>
+        <label><span data-i18n="fImg">URL de la photo (optionnel)</span><input id="dishImg" type="url" inputmode="url" placeholder="https://exemple.ma/photo.jpg" autocomplete="off"></label>
+        <p class="field-help" data-i18n="imgHelp">Collez le lien direct d'une image déjà en ligne. Laissez vide si vous n'en avez pas.</p>
+        <p class="field-warn" id="dishImgWarn" role="status" hidden></p>
         <button class="btn ghost" type="button" id="addDish" data-i18n="addDish">+ Ajouter</button>
       </fieldset>
       <button class="btn primary" type="submit" data-i18n="generate">Générer mon lien et mon QR code</button>
