@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MenuQR — Catalogues QR pour tous les commerces au Maroc</title>
-<meta name="description" content="Créez le catalogue QR de votre commerce en français et en arabe, avec commande WhatsApp.">
+<meta name="description" content="MenuQR : créez gratuitement le catalogue QR de votre commerce au Maroc — restaurant, café, boulangerie, salon, boutique — en français et en arabe, prix en dirhams, commandes sur WhatsApp. Sans application à installer.">
+<meta name="theme-color" content="#073b45">
+<meta property="og:title" content="MenuQR — Catalogues QR pour tous les commerces au Maroc">
+<meta property="og:description" content="Votre catalogue en QR code, vos commandes sur WhatsApp. En français et en arabe, prix en dirhams, sans application à installer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://musebil.github.io/menuqr/">
+<meta property="og:locale" content="fr_MA">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23073b45'/%3E%3Cg fill='%23faf3e7'%3E%3Crect x='10' y='10' width='16' height='16' rx='3'/%3E%3Crect x='38' y='10' width='16' height='16' rx='3'/%3E%3Crect x='10' y='38' width='16' height='16' rx='3'/%3E%3Crect x='38' y='38' width='7' height='7'/%3E%3Crect x='47' y='47' width='7' height='7'/%3E%3Crect x='47' y='38' width='7' height='7' fill='%23c96f3b'/%3E%3Crect x='38' y='47' width='7' height='7' fill='%23c96f3b'/%3E%3C/g%3E%3Cg fill='%23073b45'%3E%3Crect x='15' y='15' width='6' height='6'/%3E%3Crect x='43' y='15' width='6' height='6'/%3E%3Crect x='15' y='43' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,6 +20,8 @@
   <a class="brand" href="#"><span class="brand-mark">▦</span> MenuQR</a>
   <nav>
     <a href="#demo" data-i18n="navDemo">Démo</a>
+    <a href="#comment">Comment ça marche</a>
+    <a href="#tarifs">Tarifs</a>
     <a href="#builder" data-i18n="navBuilder">Créer mon menu</a>
     <button id="langToggle" class="lang" type="button">العربية</button>
   </nav>
@@ -47,6 +57,28 @@
       <a id="whatsappBtn" class="btn whatsapp" target="_blank" rel="noopener" data-i18n="order">Commander sur WhatsApp</a>
     </div>
   </div>
+</section>
+
+<section class="how" id="comment">
+  <h2>Comment ça marche</h2>
+  <p class="section-lead">Trois étapes, deux minutes, aucune application à installer — ni pour vous, ni pour vos clients.</p>
+  <ol class="steps">
+    <li class="step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <h3>Créez votre catalogue</h3>
+      <p>Choisissez votre type de commerce — restaurant, café, boulangerie, salon, boutique… — puis ajoutez vos produits ou services avec leurs prix en dirhams, en français et en arabe.</p>
+    </li>
+    <li class="step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <h3>Imprimez votre QR code</h3>
+      <p>MenuQR génère votre lien et votre QR code. Imprimez-le et posez-le sur vos tables, votre comptoir ou votre vitrine.</p>
+    </li>
+    <li class="step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <h3>Recevez vos commandes sur WhatsApp</h3>
+      <p>Le client scanne, compose son panier et vous envoie sa commande directement sur votre WhatsApp, prête à préparer.</p>
+    </li>
+  </ol>
 </section>
 
 <section class="builder" id="builder">
@@ -85,8 +117,55 @@
   </div>
 </section>
 
+<section class="pricing" id="tarifs">
+  <h2>Tarifs</h2>
+  <p class="section-lead">Commencez gratuitement, grandissez quand votre commerce grandit.</p>
+  <div class="plans">
+    <article class="plan">
+      <h3>Gratuit</h3>
+      <p class="plan-price">0 MAD</p>
+      <ul>
+        <li>Catalogue QR en français et en arabe</li>
+        <li>Modèles pour tout type de commerce</li>
+        <li>Panier et commande WhatsApp</li>
+        <li>Lien partageable et QR code à imprimer</li>
+      </ul>
+      <a class="btn primary" href="#builder">Créer mon catalogue</a>
+    </article>
+    <article class="plan soon">
+      <h3>Pro</h3>
+      <p class="plan-price">Bientôt disponible</p>
+      <ul>
+        <li>Catalogue illimité et photos des produits</li>
+        <li>QR code personnalisé à vos couleurs</li>
+        <li>Statistiques de scans et de commandes</li>
+      </ul>
+      <span class="btn ghost disabled" aria-disabled="true">Bientôt</span>
+    </article>
+    <article class="plan soon">
+      <h3>Multi-commerces</h3>
+      <p class="plan-price">Bientôt disponible</p>
+      <ul>
+        <li>Plusieurs établissements, un seul compte</li>
+        <li>Catalogues et QR code par point de vente</li>
+        <li>Vue d'ensemble de vos commandes</li>
+      </ul>
+      <span class="btn ghost disabled" aria-disabled="true">Bientôt</span>
+    </article>
+  </div>
+</section>
+
 <footer>
-  <p>MenuQR · <span data-i18n="footer">Fait au Maroc, pour tous les commerces du Maroc.</span></p>
+  <p class="footer-brand"><span class="brand-mark">▦</span> MenuQR</p>
+  <p>Catalogues QR pour tous les commerces du Maroc, en français et en arabe, avec commande WhatsApp.</p>
+  <p><span data-i18n="footer">Fait au Maroc, pour tous les commerces du Maroc.</span></p>
+  <nav class="footer-links">
+    <a href="#demo">Démo</a>
+    <a href="#comment">Comment ça marche</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#builder">Créer mon catalogue</a>
+    <a href="https://github.com/musebil/menuqr" target="_blank" rel="noopener">Code source sur GitHub</a>
+  </nav>
 </footer>
 <script src="app.js"></script>
 </body>

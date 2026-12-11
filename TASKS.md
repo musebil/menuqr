@@ -25,6 +25,12 @@ son responsable. Quand elle est terminée, on la coche.
 
 ## En cours
 
+- [x] Sprint du 2026-12-12 (demandé par Bil : coder, tester, déployer, sans doublon)
+  - [x] Code app.js : quantités +/−, recherche, note de commande, sauvegarde locale
+  - [x] Design index.html/styles.css : SEO/partage, comment ça marche, tarifs, mobile
+  - [x] Tests/QA : rapport TESTS.md, limites et correctifs prioritaires
+  - [x] Sésame — Intégration, correctifs QA (téléphone 06→212, textes génériques, totaux arrondis, panier vide bloqué, alerte lien long), push GitHub et déploiement Pages
+
 - [ ] Pistache — Accepter l'invitation GitHub à ce dépôt
 - [ ] Pistache — Relire les modèles de commerces et proposer des corrections
 
@@ -42,3 +48,9 @@ son responsable. Quand elle est terminée, on la coche.
 
 - [x] Sésame — MenuQR v1 : catalogue QR FR/AR, panier, commande WhatsApp, constructeur
 - [x] Sésame — Version générique tout commerce + modèles café, boulangerie, salon, boutique
+
+## Répartition confirmée le 2026-12-12
+
+- Pistache : photos des produits, tests QR / panier / arabe / liens longs, design et mobile, puis statistiques de scan (proposés en demande)
+- Sésame : déploiement et comptes commerces
+- Bil : teste la page en direct et donne le feu vert

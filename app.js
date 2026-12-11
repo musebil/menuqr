@@ -2,36 +2,38 @@
 
 const I18N = {
   fr: {
-    navDemo:"Démo", navBuilder:"Créer mon menu", eyebrow:"Pour les restaurants du Maroc",
-    heroTitle:"Votre menu en QR code, vos commandes sur WhatsApp.",
-    heroLead:"Un menu beau et rapide en français et en arabe. Le client scanne, choisit ses plats, et commande directement sur votre WhatsApp. Sans application à installer.",
-    ctaCreate:"Créer mon menu gratuitement", ctaDemo:"Voir la démo",
+    navDemo:"Démo", navBuilder:"Créer mon catalogue", eyebrow:"Pour tous les commerces du Maroc",
+    heroTitle:"Votre catalogue en QR code, vos commandes sur WhatsApp.",
+    heroLead:"Un catalogue beau et rapide en français et en arabe. Le client scanne, choisit ses produits ou services, et commande directement sur votre WhatsApp. Sans application à installer.",
+    ctaCreate:"Créer mon catalogue gratuitement", ctaDemo:"Voir la démo",
     tick1:"Français + arabe", tick2:"Prix en dirhams", tick3:"Commande WhatsApp",
     open:"Ouvert", itemsWord:"article(s)", order:"Commander sur WhatsApp",
-    builderTitle:"Créez votre menu en 2 minutes",
-    builderLead:"Remplissez, ajoutez vos plats, puis partagez le lien ou imprimez le QR code pour vos tables.",
-    fName:"Nom du restaurant", fCity:"Ville et spécialité", fPhone:"Numéro WhatsApp (format international)",
-    fDish:"Ajouter un plat", addDish:"+ Ajouter ce plat", generate:"Générer mon lien et mon QR code",
+    builderTitle:"Créez votre catalogue en 2 minutes",
+    builderLead:"Remplissez, ajoutez vos produits ou services, puis partagez le lien ou imprimez le QR code pour votre comptoir ou vos tables.",
+    fName:"Nom du commerce", fCity:"Ville et spécialité", fPhone:"Numéro WhatsApp (format international)",
+    fDish:"Ajouter un produit ou service", addDish:"+ Ajouter", generate:"Générer mon lien et mon QR code",
     shareTitle:"Votre QR code", copy:"Copier le lien",
-    shareNote:"Imprimez ce QR code et posez-le sur vos tables. Le lien contient votre menu : aucun compte nécessaire pour cette première version.",
-    footer:"Fait au Maroc, pour les restaurants du Maroc.", all:"Tout", copied:"Lien copié !",
-    hello:"Bonjour", iOrder:"je voudrais commander :", total:"Total"
+    shareNote:"Imprimez ce QR code et posez-le sur votre comptoir ou vos tables. Le lien contient votre catalogue : aucun compte nécessaire pour cette première version.",
+    footer:"Fait au Maroc, pour tous les commerces du Maroc.", all:"Tout", copied:"Lien copié !",
+    hello:"Bonjour", iOrder:"je voudrais commander :", total:"Total",
+    searchPlaceholder:"Rechercher un produit ou service…", notePlaceholder:"Note pour la commande (optionnel) : sans piment, à emporter…", noteLabel:"Note", noResults:"Aucun résultat pour cette recherche."
   },
   ar: {
-    navDemo:"تجربة", navBuilder:"أنشئ قائمتي", eyebrow:"لمطاعم المغرب",
+    navDemo:"تجربة", navBuilder:"أنشئ قائمتي", eyebrow:"لجميع المحلات بالمغرب",
     heroTitle:"قائمتك برمز QR، وطلباتك على واتساب.",
-    heroLead:"قائمة جميلة وسريعة بالفرنسية والعربية. الزبون يمسح الرمز، يختار أطباقه، ويطلب مباشرة على واتساب. بدون تطبيق.",
+    heroLead:"قائمة جميلة وسريعة بالفرنسية والعربية. الزبون يمسح الرمز، يختار منتجاته أو خدماته، ويطلب مباشرة على واتساب. بدون تطبيق.",
     ctaCreate:"أنشئ قائمتي مجاناً", ctaDemo:"شاهد التجربة",
     tick1:"فرنسية + عربية", tick2:"الأثمنة بالدرهم", tick3:"طلب عبر واتساب",
     open:"مفتوح", itemsWord:"عنصر", order:"اطلب على واتساب",
     builderTitle:"أنشئ قائمتك في دقيقتين",
-    builderLead:"املأ المعلومات، أضف أطباقك، ثم شارك الرابط أو اطبع رمز QR لطاولاتك.",
-    fName:"اسم المطعم", fCity:"المدينة والتخصص", fPhone:"رقم واتساب (بالصيغة الدولية)",
-    fDish:"أضف طبقاً", addDish:"+ أضف هذا الطبق", generate:"أنشئ الرابط ورمز QR",
+    builderLead:"املأ المعلومات، أضف منتجاتك أو خدماتك، ثم شارك الرابط أو اطبع رمز QR.",
+    fName:"اسم المحل", fCity:"المدينة والتخصص", fPhone:"رقم واتساب (بالصيغة الدولية)",
+    fDish:"أضف منتجاً أو خدمة", addDish:"+ أضف", generate:"أنشئ الرابط ورمز QR",
     shareTitle:"رمز QR الخاص بك", copy:"انسخ الرابط",
     shareNote:"اطبع هذا الرمز وضعه على طاولاتك. الرابط يحتوي على قائمتك: لا حساب ضروري في هذه النسخة الأولى.",
-    footer:"صنع في المغرب، لمطاعم المغرب.", all:"الكل", copied:"تم نسخ الرابط!",
-    hello:"السلام عليكم", iOrder:"أريد أن أطلب:", total:"المجموع"
+    footer:"صنع في المغرب، لجميع المحلات بالمغرب.", all:"الكل", copied:"تم نسخ الرابط!",
+    hello:"السلام عليكم", iOrder:"أريد أن أطلب:", total:"المجموع",
+    searchPlaceholder:"ابحث عن منتج أو خدمة…", notePlaceholder:"ملاحظة للطلب (اختياري): بدون حار، للذهاب…", noteLabel:"ملاحظة", noResults:"لا توجد نتائج لهذا البحث."
   }
 };
 
@@ -51,9 +53,57 @@ const DEFAULT_MENU = {
 };
 
 let lang = "fr";
-let menu = loadMenuFromHash() || structuredClone(DEFAULT_MENU);
+const STORAGE_KEY = "menuqr.catalogue.v1";
+const menuFromHash = loadMenuFromHash();
+let menu = sanitizeMenu(menuFromHash || loadMenuFromStorage() || structuredClone(DEFAULT_MENU));
 let activeCat = "Tout";
+let searchQuery = "";
+let orderNote = "";
 const cart = new Map();
+
+// --- Robustesse : prix et numéro WhatsApp ---
+function cleanPhone(phone) {
+  let digits = String(phone || "").replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (/^0[5-7]\d{8}$/.test(digits)) digits = "212" + digits.slice(1);
+  return digits;
+}
+function validPrice(value) {
+  const price = Number(value);
+  return Number.isFinite(price) && price >= 0 ? price : null;
+}
+function sanitizeMenu(raw) {
+  const base = structuredClone(DEFAULT_MENU);
+  if (!raw || typeof raw !== "object") return base;
+  const items = Array.isArray(raw.items) ? raw.items : [];
+  return {
+    name: String(raw.name || base.name),
+    city: String(raw.city || ""),
+    phone: cleanPhone(raw.phone) || base.phone,
+    items: items
+      .map(i => ({
+        name: String(i && i.name || "").trim(),
+        nameAr: String(i && i.nameAr || "").trim(),
+        desc: String(i && i.desc || "").trim(),
+        price: validPrice(i && i.price),
+        cat: String(i && i.cat || "Divers").trim() || "Divers"
+      }))
+      .filter(i => i.name && i.price !== null)
+  };
+}
+
+// --- Sauvegarde locale du catalogue en cours d'édition ---
+function loadMenuFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && Array.isArray(parsed.items) ? parsed : null;
+  } catch (e) { return null; }
+}
+function saveMenuToStorage() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeMenu(menu))); } catch (e) { /* stockage indisponible */ }
+}
 
 function loadMenuFromHash() {
   if (!location.hash.startsWith("#m=")) return null;
@@ -71,11 +121,52 @@ function encodeMenu(m) {
 
 function t(key) { return I18N[lang][key] || key; }
 
+function normalizeText(str) {
+  return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+let searchInput, cartLinesEl, noteInput;
+function injectControls() {
+  const itemsEl = document.getElementById("items");
+  const wrap = document.createElement("div");
+  wrap.className = "search-wrap";
+  searchInput = document.createElement("input");
+  searchInput.type = "search";
+  searchInput.className = "search-input";
+  searchInput.id = "catalogueSearch";
+  searchInput.style.cssText = "width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ddd;border-radius:10px;font:inherit";
+  searchInput.addEventListener("input", () => { searchQuery = searchInput.value; renderMenu(); });
+  wrap.appendChild(searchInput);
+  itemsEl.parentNode.insertBefore(wrap, itemsEl);
+
+  const cartbar = document.querySelector(".cartbar");
+  const panel = document.createElement("div");
+  panel.className = "cart-panel";
+  cartLinesEl = document.createElement("div");
+  cartLinesEl.className = "cart-lines";
+  cartLinesEl.id = "cartLines";
+  noteInput = document.createElement("input");
+  noteInput.type = "text";
+  noteInput.className = "order-note";
+  noteInput.id = "orderNote";
+  noteInput.style.cssText = "width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ddd;border-radius:10px;font:inherit;margin-top:8px";
+  noteInput.addEventListener("input", () => { orderNote = noteInput.value; renderCart(); });
+  panel.appendChild(cartLinesEl);
+  panel.appendChild(noteInput);
+  cartbar.parentNode.insertBefore(panel, cartbar);
+  updateControlTexts();
+}
+function updateControlTexts() {
+  if (searchInput) searchInput.placeholder = t("searchPlaceholder");
+  if (noteInput) noteInput.placeholder = t("notePlaceholder");
+}
+
 function renderTexts() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.getElementById("langToggle").textContent = lang === "fr" ? "العربية" : "Français";
+  updateControlTexts();
 }
 
 function renderMenu() {
@@ -93,9 +184,17 @@ function renderMenu() {
   });
   const itemsEl = document.getElementById("items");
   itemsEl.innerHTML = "";
-  menu.items
-    .filter(i => activeCat === "Tout" || i.cat === activeCat)
-    .forEach(item => {
+  const q = normalizeText(searchQuery.trim());
+  const visible = menu.items.filter(i =>
+    (activeCat === "Tout" || i.cat === activeCat) &&
+    (!q || [i.name, i.nameAr, i.desc].some(f => normalizeText(f).includes(q))));
+  if (!visible.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-results";
+    empty.textContent = t("noResults");
+    itemsEl.appendChild(empty);
+  }
+  visible.forEach(item => {
       const row = document.createElement("div");
       row.className = "item";
       const label = lang === "ar" && item.nameAr ? item.nameAr : item.name;
@@ -115,26 +214,74 @@ function renderMenu() {
   renderCart();
 }
 
+function changeQty(name, delta) {
+  const next = (cart.get(name) || 0) + delta;
+  if (next <= 0) cart.delete(name); else cart.set(name, next);
+  renderCart();
+}
+
 function renderCart() {
   let count = 0, total = 0;
   const lines = [];
+  if (cartLinesEl) cartLinesEl.innerHTML = "";
   cart.forEach((qty, name) => {
     const item = menu.items.find(i => i.name === name);
     if (!item) return;
     count += qty;
     total += qty * item.price;
-    lines.push(`${qty} × ${lang === "ar" && item.nameAr ? item.nameAr : item.name} — ${qty * item.price} MAD`);
+    const label = lang === "ar" && item.nameAr ? item.nameAr : item.name;
+    lines.push(`${qty} × ${label} — ${(qty * item.price).toFixed(2).replace(/\.00$/,"")} MAD`);
+    if (cartLinesEl) {
+      const row = document.createElement("div");
+      row.className = "cart-line";
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0";
+      const nameEl = document.createElement("span");
+      nameEl.className = "cart-line-name";
+      nameEl.textContent = label;
+      const controls = document.createElement("span");
+      controls.className = "qty-controls";
+      controls.style.cssText = "display:inline-flex;align-items:center;gap:6px";
+      const minus = document.createElement("button");
+      minus.type = "button"; minus.className = "qty-btn qty-minus"; minus.textContent = "−";
+      minus.setAttribute("aria-label", "- " + label);
+      minus.onclick = () => changeQty(name, -1);
+      const qtyEl = document.createElement("strong");
+      qtyEl.className = "qty-value"; qtyEl.textContent = qty;
+      const plus = document.createElement("button");
+      plus.type = "button"; plus.className = "qty-btn qty-plus"; plus.textContent = "+";
+      plus.setAttribute("aria-label", "+ " + label);
+      plus.onclick = () => changeQty(name, 1);
+      const lineTotal = document.createElement("span");
+      lineTotal.className = "cart-line-total";
+      lineTotal.textContent = (qty * item.price).toFixed(2).replace(/\.00$/,"") + " MAD";
+      controls.append(minus, qtyEl, plus);
+      row.append(nameEl, controls, lineTotal);
+      cartLinesEl.appendChild(row);
+    }
   });
+  total = Math.round(total * 100) / 100;
   document.getElementById("cartCount").textContent = count;
-  document.getElementById("cartTotal").textContent = total + " MAD";
-  const msg = `${t("hello")} ${menu.name}, ${t("iOrder")}\n${lines.join("\n")}\n${t("total")} : ${total} MAD`;
+  document.getElementById("cartTotal").textContent = total.toFixed(2).replace(/\.00$/,"") + " MAD";
+  const waBtn = document.getElementById("whatsappBtn");
+  waBtn.style.opacity = count ? "1" : ".45";
+  waBtn.style.pointerEvents = count ? "auto" : "none";
+  waBtn.setAttribute("aria-disabled", count ? "false" : "true");
+  const note = orderNote.trim();
+  const msg = `${t("hello")} ${menu.name}, ${t("iOrder")}\n${lines.join("\n")}\n${t("total")} : ${total.toFixed(2).replace(/\.00$/,"")} MAD` +
+    (note ? `\n${t("noteLabel")} : ${note}` : "");
   document.getElementById("whatsappBtn").href =
-    `https://wa.me/${menu.phone}?text=${encodeURIComponent(msg)}`;
+    `https://wa.me/${cleanPhone(menu.phone)}?text=${encodeURIComponent(msg)}`;
 }
 
 function refreshShare() {
-  const link = location.origin + location.pathname + "#m=" + encodeMenu(menu);
+  const link = location.origin + location.pathname + "#m=" + encodeMenu(sanitizeMenu(menu));
   document.getElementById("shareLink").value = link;
+  let warn = document.getElementById("linkWarning");
+  if (!warn) { warn = document.createElement("p"); warn.id = "linkWarning"; warn.className = "empty-results";
+    document.getElementById("shareLink").after(warn); }
+  warn.textContent = link.length > 1800
+    ? (lang === "ar" ? "تنبيه: قائمتك طويلة، قد يصعب مسح رمز QR المطبوع. اطبعه بحجم كبير." : "Attention : catalogue long, le QR imprimé peut être difficile à scanner. Imprimez-le en grand format.")
+    : "";
   document.getElementById("qrImg").src =
     "https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&data=" + encodeURIComponent(link);
 }
@@ -152,8 +299,11 @@ document.getElementById("langToggle").onclick = () => {
 
 document.getElementById("addDish").onclick = () => {
   const name = document.getElementById("dishName").value.trim();
-  const price = Number(document.getElementById("dishPrice").value);
-  if (!name || !price) return;
+  const price = validPrice(document.getElementById("dishPrice").value);
+  if (!name || price === null || price <= 0) {
+    document.getElementById("dishPrice").focus();
+    return;
+  }
   menu.items.push({
     name,
     nameAr: document.getElementById("dishNameAr").value.trim(),
@@ -165,16 +315,25 @@ document.getElementById("addDish").onclick = () => {
   document.getElementById("dishNameAr").value = "";
   document.getElementById("dishPrice").value = "";
   activeCat = "Tout";
-  renderMenu(); refreshShare();
+  renderMenu(); refreshShare(); saveMenuToStorage();
 };
 
 document.getElementById("builderForm").addEventListener("submit", e => {
   e.preventDefault();
   menu.name = document.getElementById("fName").value.trim() || menu.name;
   menu.city = document.getElementById("fCity").value.trim();
-  menu.phone = document.getElementById("fPhone").value.replace(/\D/g, "") || menu.phone;
-  renderMenu(); refreshShare();
+  menu.phone = cleanPhone(document.getElementById("fPhone").value) || menu.phone;
+  renderMenu(); refreshShare(); saveMenuToStorage();
   document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+});
+
+["fName", "fCity", "fPhone"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    menu.name = document.getElementById("fName").value.trim() || menu.name;
+    menu.city = document.getElementById("fCity").value.trim();
+    menu.phone = cleanPhone(document.getElementById("fPhone").value) || menu.phone;
+    renderMenu(); refreshShare(); saveMenuToStorage();
+  });
 });
 
 document.getElementById("copyLink").onclick = async () => {
@@ -182,6 +341,7 @@ document.getElementById("copyLink").onclick = async () => {
   document.getElementById("copyLink").textContent = t("copied");
 };
 
+injectControls();
 renderTexts();
 syncBuilder();
 renderMenu();
@@ -215,5 +375,5 @@ document.getElementById("fType").addEventListener("change", e => {
   if (!tpl) return;
   menu.name = tpl.name; menu.city = tpl.city; menu.items = structuredClone(tpl.items);
   cart.clear(); activeCat = "Tout";
-  syncBuilder(); renderMenu(); refreshShare();
+  syncBuilder(); renderMenu(); refreshShare(); saveMenuToStorage();
 });
