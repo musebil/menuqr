@@ -78,3 +78,11 @@ grant select, insert, update, delete
 grant select, insert, update, delete on public.events, public.subscriptions to authenticated;
 
 notify pgrst, 'reload schema';
+
+-- Assouplissement des anciennes colonnes/contraintes (schéma préexistant)
+alter table public.catalogues alter column title drop not null;
+alter table public.items alter column name drop not null;
+alter table public.events drop constraint if exists events_type_check;
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles alter column role set default 'commerce';
+notify pgrst, 'reload schema';
