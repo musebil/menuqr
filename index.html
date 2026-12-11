@@ -82,7 +82,7 @@
   </ol>
 </section>
 
-<section class="builder" id="builder">
+<section class="builder" id="builder" hidden>
   <h2 data-i18n="builderTitle">Créez votre catalogue en 2 minutes</h2>
   <p data-i18n="builderLead">Remplissez, ajoutez vos produits ou services, puis partagez le lien ou imprimez le QR code pour vos tables.</p>
   <div class="grid">
@@ -172,5 +172,29 @@
   </nav>
 </footer>
 <script src="app.js"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Créer son catalogue passe par le compte : builder visible seulement connecté.
+(function(){
+  var builder=document.getElementById('builder');
+  function lock(){
+    builder.hidden=true;
+    document.querySelectorAll('a[href="#builder"]').forEach(function(a){a.href='compte.html';});
+    if(!document.getElementById('builderLock')){
+      var d=document.createElement('section'); d.id='builderLock'; d.className='how';
+      d.innerHTML='<h2>Créez votre catalogue</h2><p>La création de catalogue passe par votre compte MenuQR : votre QR code reste le même pour toujours.</p><p><a class="btn" href="compte.html">Mon compte — créer mon catalogue</a></p>';
+      builder.parentNode.insertBefore(d,builder);
+    }
+  }
+  try{
+    var sb=window.supabase.createClient(window.MENUQR_SUPABASE.url,window.MENUQR_SUPABASE.publishableKey);
+    sb.auth.getSession().then(function(r){
+      if(r.data&&r.data.session){builder.hidden=false;}
+      else lock();
+    }).catch(lock);
+  }catch(e){lock();}
+})();
+</script>
 </body>
 </html>
