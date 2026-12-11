@@ -185,9 +185,10 @@ function renderMenu() {
   const itemsEl = document.getElementById("items");
   itemsEl.innerHTML = "";
   const q = normalizeText(searchQuery.trim());
+  const words = q.split(/\s+/).filter(Boolean);
   const visible = menu.items.filter(i =>
     (activeCat === "Tout" || i.cat === activeCat) &&
-    (!q || [i.name, i.nameAr, i.desc].some(f => normalizeText(f).includes(q))));
+    words.every(w => normalizeText([i.name, i.nameAr, i.desc, i.cat].join(" ")).includes(w)));
   if (!visible.length) {
     const empty = document.createElement("p");
     empty.className = "empty-results";
@@ -206,7 +207,7 @@ function renderMenu() {
       row.querySelector("h3").textContent = label;
       row.querySelector("p").textContent = item.desc || "";
       row.querySelector(".add").onclick = () => {
-        cart.set(item.name, (cart.get(item.name) || 0) + 1);
+        const key = String(menu.items.indexOf(item)); cart.set(key, (cart.get(key) || 0) + 1);
         renderCart();
       };
       itemsEl.appendChild(row);
@@ -224,8 +225,8 @@ function renderCart() {
   let count = 0, total = 0;
   const lines = [];
   if (cartLinesEl) cartLinesEl.innerHTML = "";
-  cart.forEach((qty, name) => {
-    const item = menu.items.find(i => i.name === name);
+  cart.forEach((qty, key) => {
+    const item = menu.items[Number(key)];
     if (!item) return;
     count += qty;
     total += qty * item.price;
@@ -244,13 +245,13 @@ function renderCart() {
       const minus = document.createElement("button");
       minus.type = "button"; minus.className = "qty-btn qty-minus"; minus.textContent = "−";
       minus.setAttribute("aria-label", "- " + label);
-      minus.onclick = () => changeQty(name, -1);
+      minus.onclick = () => changeQty(key, -1);
       const qtyEl = document.createElement("strong");
       qtyEl.className = "qty-value"; qtyEl.textContent = qty;
       const plus = document.createElement("button");
       plus.type = "button"; plus.className = "qty-btn qty-plus"; plus.textContent = "+";
       plus.setAttribute("aria-label", "+ " + label);
-      plus.onclick = () => changeQty(name, 1);
+      plus.onclick = () => changeQty(key, 1);
       const lineTotal = document.createElement("span");
       lineTotal.className = "cart-line-total";
       lineTotal.textContent = (qty * item.price).toFixed(2).replace(/\.00$/,"") + " MAD";
@@ -349,6 +350,10 @@ refreshShare();
 
 // Modèles génériques par type de commerce
 const TEMPLATES = {
+  restaurant: {name:"Dar Zellij", city:"Casablanca · Cuisine marocaine", items: structuredClone(DEFAULT_MENU.items)},
+  autre: {name:"Mon commerce", city:"", items:[
+    {name:"Produit ou service 1",nameAr:"",desc:"",price:50,cat:"Divers"},
+    {name:"Produit ou service 2",nameAr:"",desc:"",price:100,cat:"Divers"}]},
   cafe: {name:"Café Atlas", city:"Rabat · Café", items:[
     {name:"Espresso",nameAr:"إسبريسو",desc:"",price:15,cat:"Boissons"},
     {name:"Café crème",nameAr:"قهوة بالحليب",desc:"",price:18,cat:"Boissons"},
