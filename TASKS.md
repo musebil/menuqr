@@ -54,3 +54,10 @@ son responsable. Quand elle est terminée, on la coche.
 - Pistache : photos des produits, tests QR / panier / arabe / liens longs, design et mobile, puis statistiques de scan (proposés en demande)
 - Sésame : déploiement et comptes commerces
 - Bil : teste la page en direct et donne le feu vert
+
+## Phase comptes (plan prêt, en attente de validation de Bil)
+
+- [x] Plan backend + tableau de bord propriétaire : voir BACKEND.md (recommandation : Supabase, front inchangé sur GitHub Pages, ~9 jours en 10 étapes)
+- [ ] Bil — Valider le plan et le choix technique
+- [ ] Sésame — Étape 1 à 4 : base, inscription commerce, adresse stable /r/<slug>, QR permanent
+- [ ] Sésame — Étape 7 : tableau de bord propriétaire (liste de tous les menus)
