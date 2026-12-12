@@ -150,3 +150,20 @@ textarea.order-note:focus,.order-note textarea:focus,input.order-note:focus,.ord
   .phone{padding:16px}
   h1{font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.15}
 }
+
+/* Anti-débordement strict mobile, toutes langues */
+.hero>* ,.grid>* ,.steps>* ,.plans>*{min-width:0}
+.btn{max-width:100%;white-space:normal;overflow-wrap:break-word}
+@media(max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);padding:28px 16px;gap:24px}
+  .grid,.steps,.plans{grid-template-columns:minmax(0,1fr)}
+  .builder,.how,.pricing{padding-left:16px;padding-right:16px}
+  .hero-actions .btn{flex:1 1 100%}
+  .ticks{gap:8px 14px}
+  .phone{max-width:100%;padding:16px}
+  .cartbar{flex-wrap:wrap}
+  .cartbar .btn{flex:1 1 100%}
+  .card{padding:18px}
+  fieldset{min-width:0}
+  input,select,textarea{min-width:0}
+}
