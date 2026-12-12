@@ -316,11 +316,18 @@
           '<button class="btn ghost" type="button" data-copy="' + esc(url) + '">Copier le lien</button>' +
           '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">Voir le catalogue</a>' +
           '<button class="btn primary" type="button" data-edit="' + esc(b.id) + '">✏️ Modifier le catalogue</button>' +
+          '<button class="btn ghost" type="button" data-print="' + esc(b.id) + '">🖨️ Affiche à imprimer</button>' +
           '<button class="btn ghost" type="button" data-delete-biz="' + esc(b.id) + '" data-name="' + esc(b.name) + '">🗑️ Supprimer le catalogue</button>' +
         "</div></article>";
     }).join("");
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-copy]"), function (btn) {
       btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy"), btn); });
+    });
+    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-print]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var biz = list.filter(function (b) { return b.id === btn.getAttribute("data-print"); })[0];
+        if (biz) printPoster(biz);
+      });
     });
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-delete-biz]"), function (btn) {
       btn.addEventListener("click", async function () {
@@ -344,6 +351,33 @@
         if (biz) openEditor(biz);
       });
     });
+  }
+
+  function printPoster(biz) {
+    var url = publicUrl(biz.slug);
+    var qr = "https://api.qrserver.com/v1/create-qr-code/?size=900x900&margin=20&data=" + encodeURIComponent(url);
+    var w = window.open("", "_blank");
+    if (!w) { alert("Autorisez les fenêtres pop-up pour imprimer l'affiche."); return; }
+    w.document.write(
+      "<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Affiche " + esc(biz.name) + "</title>" +
+      "<style>@page{size:A4;margin:12mm}body{font-family:system-ui,Arial,sans-serif;text-align:center;color:#14342f;margin:0;padding:24px}" +
+      "h1{font-size:44px;margin:8px 0 4px}.city{font-size:20px;color:#666;margin:0 0 18px}" +
+      "img.qr{width:min(78vw,520px);height:auto;border:6px solid #0f766e;border-radius:24px;padding:12px;background:#fff}" +
+      ".scan{font-size:28px;font-weight:700;margin:20px 0 6px}.ar{font-size:26px;direction:rtl}.en{font-size:18px;color:#555}" +
+      ".url{font-size:16px;color:#0f766e;word-break:break-all;margin-top:14px}.foot{margin-top:22px;font-size:14px;color:#888}" +
+      "@media print{button{display:none}}</style></head><body>" +
+      "<h1>" + esc(biz.name) + "</h1>" +
+      (biz.city ? "<p class=\"city\">" + esc(biz.city) + "</p>" : "") +
+      "<img class=\"qr\" alt=\"QR code\" src=\"" + esc(qr) + "\">" +
+      "<p class=\"scan\">Scannez pour voir notre catalogue</p>" +
+      "<p class=\"ar\">امسح الرمز لعرض الكتالوج</p>" +
+      "<p class=\"en\">Scan to view our catalogue · Commande par WhatsApp</p>" +
+      "<p class=\"url\">" + esc(url) + "</p>" +
+      "<p class=\"foot\">Propulsé par MenuQR</p>" +
+      "<button onclick=\"window.print()\" style=\"font-size:18px;padding:12px 28px;border-radius:999px;border:0;background:#0f766e;color:#fff;cursor:pointer\">🖨️ Imprimer</button>" +
+      "<script>window.addEventListener('load',function(){setTimeout(function(){window.print()},600)});<\/script>" +
+      "</body></html>");
+    w.document.close();
   }
   async function copyText(text, btn) {
     try {
