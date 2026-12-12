@@ -315,7 +315,7 @@
         '<div class="actions">' +
           '<button class="btn ghost" type="button" data-copy="' + esc(url) + '">Copier le lien</button>' +
           '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">Voir le catalogue</a>' +
-          '<button class="btn ghost" type="button" data-edit="' + esc(b.id) + '">Modifier le catalogue</button>' +
+          '<button class="btn primary" type="button" data-edit="' + esc(b.id) + '">✏️ Modifier le catalogue</button>' +
         "</div></article>";
     }).join("");
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-copy]"), function (btn) {
