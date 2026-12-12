@@ -367,7 +367,7 @@
     var img = new Image(); img.crossOrigin = "anonymous";
     img.onload = function () {
       try {
-        var W = 1080, H = 1440, c = document.createElement("canvas");
+        var W = 1080, H = 1560, c = document.createElement("canvas");
         c.width = W; c.height = H;
         var x = c.getContext("2d");
         x.fillStyle = "#fffaf2"; x.fillRect(0, 0, W, H);
@@ -385,9 +385,11 @@
         x.font = "700 48px system-ui, Arial, sans-serif";
         x.fillText("امسح الرمز لعرض الكتالوج", W / 2, qy + qrSize + 205);
         x.font = "400 34px system-ui, Arial, sans-serif"; x.fillStyle = "#555";
-        x.fillText("Scan to view our catalogue · Commande par WhatsApp", W / 2, qy + qrSize + 265);
-        x.font = "400 30px system-ui, Arial, sans-serif"; x.fillStyle = "#0f766e";
-        x.fillText(url, W / 2, H - 70);
+        x.fillText("Scan to view our catalogue", W / 2, qy + qrSize + 265);
+        x.font = "600 34px system-ui, Arial, sans-serif"; x.fillStyle = "#0f766e";
+        x.fillText("Commande par WhatsApp", W / 2, qy + qrSize + 330);
+        x.font = "400 27px system-ui, Arial, sans-serif"; x.fillStyle = "#667";
+        wrapText(x, url.replace("https://", ""), W / 2, H - 110, W - 120, 34, 2);
         var a = document.createElement("a");
         a.download = "affiche-qr-" + biz.slug + ".png";
         a.href = c.toDataURL("image/png");
