@@ -86,3 +86,11 @@ son responsable. Quand elle est terminée, on la coche.
 - [ ] Sésame — Tableau de bord admin branché en session réelle (rôle admin de Bil)
 - [ ] Pistache — Revue textes EN/AR des pages compte et catalogue
 - [ ] Équipe — Pro : photos hébergées, QR personnalisé, statistiques commerçant
+
+## Revue Pistache 2026-12-12 — reste à faire
+- [ ] Mot de passe oublié commerçant
+- [ ] Traduire Comment ça marche, tarifs, footer et Mon compte en EN/AR
+- [ ] Articles : name_en, description_en, description_ar dans éditeur + page publique
+- [ ] QR généré localement (remplacer api.qrserver.com)
+- [ ] Admin session réelle + pagination/agrégation, last_activity_at
+- [ ] Accessibilité : focus panier, ARIA onglets, labels
