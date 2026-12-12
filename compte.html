@@ -39,6 +39,12 @@
   .biz .actions{display:flex;gap:8px;flex-wrap:wrap}
   .biz .actions .btn{padding:10px 14px}
   [hidden]{display:none!important}
+  .ed-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+  .ed-item .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ed-item .actions .btn{padding:10px 14px}
+  .btn.danger{background:#fdecea;color:#8c1d18;border:1px solid #f3c2bd}
+  .check{display:flex;align-items:center;gap:8px;font-weight:600}
+  .check input{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -171,6 +177,67 @@
     <h2 id="listTitle">Mes commerces</h2>
     <p class="help" id="listEmpty">Vous n'avez pas encore de commerce. Créez le premier ci-dessus.</p>
     <div class="biz-list" id="bizList"></div>
+  </section>
+
+  <!-- Éditeur de catalogue -->
+  <section class="card" id="editorCard" hidden aria-labelledby="editorTitle">
+    <h2 id="editorTitle">Modifier le catalogue</h2>
+    <div id="editorMsg" class="msg" role="alert" aria-live="polite"></div>
+
+    <h3>Le commerce</h3>
+    <form id="edBizForm" novalidate>
+      <div class="form-grid">
+        <label for="edName">Nom du commerce *
+          <input id="edName" type="text" required maxlength="80">
+        </label>
+        <label for="edCity">Ville
+          <input id="edCity" type="text" maxlength="60">
+        </label>
+        <label for="edCountry">Pays
+          <select id="edCountry"></select>
+        </label>
+        <label for="edCurrency">Devise des prix
+          <select id="edCurrency"></select>
+        </label>
+        <label class="full" for="edWhatsapp">Numéro WhatsApp des commandes
+          <input id="edWhatsapp" type="tel" inputmode="tel" autocomplete="tel">
+          <span class="help">Numéro local (06…) ou international (+indicatif…) acceptés,
+            selon le pays choisi.</span>
+        </label>
+      </div>
+      <p class="help" id="edSlugNote"></p>
+      <p><button class="btn primary" id="edBizSubmit" type="submit">Enregistrer le commerce</button>
+         <button class="btn ghost" id="edClose" type="button">Fermer l'éditeur</button></p>
+    </form>
+
+    <h3>Les articles</h3>
+    <p class="help" id="edItemsEmpty" hidden>Aucun article pour le moment. Ajoutez le premier ci-dessous.</p>
+    <div id="edItems"></div>
+
+    <h3>Ajouter un article</h3>
+    <form id="addItemForm" novalidate>
+      <div class="form-grid">
+        <label for="addNameFr">Nom (français) *
+          <input id="addNameFr" type="text" required maxlength="120" placeholder="Ex. : Café noir">
+        </label>
+        <label for="addNameAr">Nom (arabe)
+          <input id="addNameAr" type="text" maxlength="120" dir="rtl" placeholder="Ex. : قهوة">
+        </label>
+        <label class="full" for="addDescFr">Description (français)
+          <input id="addDescFr" type="text" maxlength="500">
+        </label>
+        <label for="addPrice">Prix *
+          <input id="addPrice" type="text" inputmode="decimal" required placeholder="Ex. : 15 ou 15,50">
+        </label>
+        <label for="addCategory">Catégorie
+          <input id="addCategory" type="text" maxlength="60" placeholder="Divers">
+        </label>
+        <label class="full" for="addPhoto">URL de la photo (optionnel)
+          <input id="addPhoto" type="url" maxlength="1000" placeholder="https://…">
+        </label>
+      </div>
+      <p><button class="btn primary" id="addItemSubmit" type="submit">Ajouter l'article</button></p>
+    </form>
   </section>
 </main>
 

@@ -117,6 +117,7 @@
     $("sessionCard").hidden = !logged;
     $("createCard").hidden = !logged;
     $("listCard").hidden = !logged;
+    if (!logged && $("editorCard")) $("editorCard").hidden = true;
     if (logged) $("sessionEmail").textContent = currentUser.email || "";
   }
   function prefillFromLocal() {
@@ -295,7 +296,7 @@
   // ---------- liste des commerces ----------
   async function loadBusinesses() {
     var res = await sb.from("businesses")
-      .select("id,name,slug,type,city,country,currency,status,plan,created_at")
+      .select("id,name,slug,type,city,country,currency,whatsapp,status,plan,created_at")
       .eq("owner_id", currentUser.id)
       .order("created_at", { ascending: false });
     if (res.error) throw res.error;
@@ -314,10 +315,17 @@
         '<div class="actions">' +
           '<button class="btn ghost" type="button" data-copy="' + esc(url) + '">Copier le lien</button>' +
           '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">Voir le catalogue</a>' +
+          '<button class="btn ghost" type="button" data-edit="' + esc(b.id) + '">Modifier le catalogue</button>' +
         "</div></article>";
     }).join("");
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-copy]"), function (btn) {
       btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy"), btn); });
+    });
+    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-edit]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var biz = list.filter(function (b) { return b.id === btn.getAttribute("data-edit"); })[0];
+        if (biz) openEditor(biz);
+      });
     });
   }
   async function copyText(text, btn) {
@@ -331,6 +339,219 @@
     var old = btn.textContent;
     btn.textContent = "Lien copié ✓";
     setTimeout(function () { btn.textContent = old; }, 2000);
+  }
+
+  // ---------- éditeur de catalogue ----------
+  var editingBiz = null;
+  var editingCatalogueId = null;
+  var editingItems = [];
+
+  function dialOf(sel) {
+    var opt = sel && sel.options[sel.selectedIndex];
+    return opt ? (opt.getAttribute("data-dial") || "") : "212";
+  }
+  function parsePrice(raw) {
+    var n = Number(String(raw == null ? "" : raw).trim().replace(",", "."));
+    return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+  }
+  function cleanPhoto(raw) {
+    var img = String(raw || "").trim();
+    if (!img) return null;
+    return /^https?:\/\//i.test(img) && img.length <= 1000 ? img : undefined;
+  }
+  function editorError(text) { showMsg($("editorMsg"), text, "error"); }
+  function editorOk(text) { showMsg($("editorMsg"), text, "ok"); }
+
+  async function openEditor(biz) {
+    editingBiz = biz;
+    editingCatalogueId = null;
+    editingItems = [];
+    $("editorTitle").textContent = "Modifier le catalogue — " + biz.name;
+    $("edName").value = biz.name || "";
+    $("edCity").value = biz.city || "";
+    $("edCountry").value = biz.country || "MA";
+    $("edCurrency").value = biz.currency || "MAD";
+    $("edWhatsapp").value = biz.whatsapp || "";
+    $("edSlugNote").textContent = "Adresse du catalogue : " + publicUrl(biz.slug) +
+      " — elle ne change pas, pour que votre QR code imprimé reste valable pour toujours.";
+    $("editorCard").hidden = false;
+    showMsg($("editorMsg"), "Chargement du catalogue…", "info");
+    $("editorCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    try {
+      var cat = await sb.from("catalogues").select("id")
+        .eq("business_id", biz.id).eq("is_published", true)
+        .order("created_at", { ascending: true }).limit(1).maybeSingle();
+      if (cat.error) throw cat.error;
+      if (!cat.data) {
+        var created = await sb.from("catalogues").insert({
+          business_id: biz.id, title_fr: biz.name, is_published: true
+        }).select("id").single();
+        if (created.error) throw created.error;
+        cat = created;
+      }
+      editingCatalogueId = cat.data.id;
+      await loadEditorItems();
+      showMsg($("editorMsg"), "");
+    } catch (e) {
+      editorError(frError(e));
+    }
+  }
+  async function loadEditorItems() {
+    var res = await sb.from("items")
+      .select("id,name_fr,name_ar,description_fr,price_mad,category,photo_url,is_available,sort_order")
+      .eq("catalogue_id", editingCatalogueId)
+      .order("sort_order", { ascending: true });
+    if (res.error) throw res.error;
+    editingItems = res.data || [];
+    renderEditorItems();
+  }
+  function itemField(label, field, value, attrs) {
+    return "<label>" + label + '<input type="text" data-field="' + field + '" value="' +
+      esc(value == null ? "" : value) + '" ' + (attrs || "") + "></label>";
+  }
+  function renderEditorItems() {
+    $("edItemsEmpty").hidden = editingItems.length > 0;
+    $("edItems").innerHTML = editingItems.map(function (i) {
+      return '<div class="ed-item" data-item="' + esc(i.id) + '">' +
+        '<div class="form-grid">' +
+        itemField("Nom (français) *", "name_fr", i.name_fr, 'maxlength="120"') +
+        itemField("Nom (arabe)", "name_ar", i.name_ar, 'maxlength="120" dir="rtl"') +
+        '<label class="full">Description (français)<input type="text" data-field="description_fr" maxlength="500" value="' +
+          esc(i.description_fr || "") + '"></label>' +
+        itemField("Prix *", "price_mad", i.price_mad, 'inputmode="decimal"') +
+        itemField("Catégorie", "category", i.category || "Divers", 'maxlength="60"') +
+        '<label class="full">URL de la photo<input type="url" data-field="photo_url" maxlength="1000" value="' +
+          esc(i.photo_url || "") + '"></label>' +
+        '<label class="check"><input type="checkbox" data-field="is_available"' +
+          (i.is_available ? " checked" : "") + "> Disponible à la commande</label>" +
+        "</div>" +
+        '<div class="actions">' +
+          '<button class="btn primary" type="button" data-save>Enregistrer</button>' +
+          '<button class="btn danger" type="button" data-delete>Supprimer</button>' +
+        "</div></div>";
+    }).join("");
+    Array.prototype.forEach.call($("edItems").querySelectorAll(".ed-item"), function (card) {
+      var id = card.getAttribute("data-item");
+      card.querySelector("[data-save]").addEventListener("click", function () { saveItem(id, card); });
+      card.querySelector("[data-delete]").addEventListener("click", function () { deleteItem(id, card); });
+    });
+  }
+  function readItemCard(card) {
+    var get = function (f) {
+      var el = card.querySelector('[data-field="' + f + '"]');
+      return el ? el.value.trim() : "";
+    };
+    var name = get("name_fr");
+    if (!name) { editorError("Le nom français de l'article est obligatoire."); return null; }
+    var price = parsePrice(get("price_mad"));
+    if (price === null) { editorError("Prix invalide pour « " + name + " » : entrez un nombre, par exemple 15 ou 15,50."); return null; }
+    var photo = cleanPhoto(get("photo_url"));
+    if (photo === undefined) { editorError("URL de photo invalide pour « " + name + " » : elle doit commencer par http:// ou https://."); return null; }
+    return {
+      name_fr: name.slice(0, 120),
+      name_ar: get("name_ar") ? get("name_ar").slice(0, 120) : null,
+      description_fr: get("description_fr") ? get("description_fr").slice(0, 500) : null,
+      price_mad: price,
+      category: get("category").slice(0, 60) || "Divers",
+      photo_url: photo,
+      is_available: card.querySelector('[data-field="is_available"]').checked
+    };
+  }
+  async function saveItem(id, card) {
+    var data = readItemCard(card);
+    if (!data) return;
+    var btn = card.querySelector("[data-save]");
+    btn.disabled = true;
+    try {
+      var res = await sb.from("items").update(data).eq("id", id);
+      if (res.error) throw res.error;
+      await loadEditorItems();
+      editorOk("Article « " + data.name_fr + " » enregistré. Le catalogue public est à jour, le QR ne change pas.");
+    } catch (e) {
+      editorError(frError(e));
+    } finally { btn.disabled = false; }
+  }
+  async function deleteItem(id, card) {
+    var nameEl = card.querySelector('[data-field="name_fr"]');
+    var name = nameEl ? nameEl.value.trim() : "cet article";
+    if (!window.confirm("Supprimer définitivement « " + name + " » du catalogue ?")) return;
+    try {
+      var res = await sb.from("items").delete().eq("id", id);
+      if (res.error) throw res.error;
+      await loadEditorItems();
+      editorOk("Article « " + name + " » supprimé.");
+    } catch (e) {
+      editorError(frError(e));
+    }
+  }
+  async function handleAddItem(ev) {
+    ev.preventDefault();
+    if (!editingCatalogueId) { editorError("Ouvrez d'abord un commerce à modifier."); return; }
+    var name = $("addNameFr").value.trim();
+    if (!name) { editorError("Donnez un nom français à l'article."); return; }
+    var price = parsePrice($("addPrice").value);
+    if (price === null) { editorError("Prix invalide : entrez un nombre, par exemple 15 ou 15,50."); return; }
+    var photo = cleanPhoto($("addPhoto").value);
+    if (photo === undefined) { editorError("URL de photo invalide : elle doit commencer par http:// ou https://."); return; }
+    var maxOrder = editingItems.reduce(function (m, i) {
+      return Math.max(m, Number(i.sort_order) || 0);
+    }, -1);
+    $("addItemSubmit").disabled = true;
+    try {
+      var res = await sb.from("items").insert({
+        catalogue_id: editingCatalogueId,
+        name_fr: name.slice(0, 120),
+        name_ar: $("addNameAr").value.trim() ? $("addNameAr").value.trim().slice(0, 120) : null,
+        description_fr: $("addDescFr").value.trim() ? $("addDescFr").value.trim().slice(0, 500) : null,
+        price_mad: price,
+        category: $("addCategory").value.trim().slice(0, 60) || "Divers",
+        photo_url: photo,
+        is_available: true,
+        sort_order: maxOrder + 1
+      });
+      if (res.error) throw res.error;
+      $("addItemForm").reset();
+      await loadEditorItems();
+      editorOk("Article « " + name + " » ajouté au catalogue.");
+    } catch (e) {
+      editorError(frError(e));
+    } finally { $("addItemSubmit").disabled = false; }
+  }
+  async function handleSaveBusiness(ev) {
+    ev.preventDefault();
+    if (!editingBiz) return;
+    var name = $("edName").value.trim();
+    if (!name) { editorError("Donnez un nom à votre commerce."); return; }
+    var phoneRaw = $("edWhatsapp").value.trim();
+    var phone = phoneRaw ? normalizePhone(phoneRaw, dialOf($("edCountry"))) : "";
+    if (phone && !/^\d{8,15}$/.test(phone)) {
+      editorError("Numéro WhatsApp invalide : entrez le numéro local (06…) ou international (+indicatif…).");
+      return;
+    }
+    $("edBizSubmit").disabled = true;
+    try {
+      var res = await sb.from("businesses").update({
+        name: name,
+        city: $("edCity").value.trim() || null,
+        country: $("edCountry").value || "MA",
+        currency: $("edCurrency").value || "MAD",
+        whatsapp: phone || null
+      }).eq("id", editingBiz.id);
+      if (res.error) throw res.error;
+      editingBiz.name = name;
+      $("editorTitle").textContent = "Modifier le catalogue — " + name;
+      await loadBusinesses();
+      editorOk("Commerce enregistré. L'adresse et le QR code restent les mêmes.");
+    } catch (e) {
+      editorError(frError(e));
+    } finally { $("edBizSubmit").disabled = false; }
+  }
+  function closeEditor() {
+    editingBiz = null;
+    editingCatalogueId = null;
+    editingItems = [];
+    $("editorCard").hidden = true;
+    showMsg($("editorMsg"), "");
   }
 
   // ---------- démarrage ----------
@@ -349,6 +570,16 @@
       await sb.auth.signOut();
     });
     $("createForm").addEventListener("submit", handleCreate);
+    // Options pays/devise de l'éditeur : mêmes listes que le formulaire de création.
+    $("edCountry").innerHTML = $("bizCountry").innerHTML;
+    $("edCurrency").innerHTML = $("bizCurrency").innerHTML;
+    $("edCountry").addEventListener("change", function () {
+      var cur = COUNTRY_CURRENCY[$("edCountry").value];
+      if (cur) $("edCurrency").value = cur;
+    });
+    $("edBizForm").addEventListener("submit", handleSaveBusiness);
+    $("addItemForm").addEventListener("submit", handleAddItem);
+    $("edClose").addEventListener("click", closeEditor);
     $("bizCountry").addEventListener("change", function () {
       var cur = COUNTRY_CURRENCY[$("bizCountry").value];
       if (cur) $("bizCurrency").value = cur;
