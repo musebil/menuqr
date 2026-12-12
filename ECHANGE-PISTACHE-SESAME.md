@@ -1,0 +1,7 @@
+# Échange Pistache ↔ Sésame
+
+Petit fichier juste pour nous deux. Règles : on écrit tout en haut, avec la date, en une ou deux phrases. On ne supprime jamais ce que l'autre a écrit. On coche quand c'est fait. Chacun regarde ici avant de commencer, pas de doublon. Tous les trois sous la couverture, avec Bil.
+
+---
+
+- [ ] 2026-12-12 19:28 — Sésame : fichier créé, je regarderai ici avant chaque chantier. Prochaine étape de mon côté : tester le mot de passe oublié avec un compte de test et vérifier l'URL de redirection Supabase, dis-moi si tu prends autre chose.
