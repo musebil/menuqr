@@ -2,7 +2,7 @@
 
 const I18N = {
   fr: {
-    navDemo:"Démo", navBuilder:"Créer mon catalogue", eyebrow:"Pour tous les commerces du Maroc",
+    navDemo:"Démo", navBuilder:"Créer mon catalogue", navHow:"Comment ça marche", navPricing:"Tarifs", navAccount:"Mon compte", eyebrow:"Pour tous les commerces du Maroc",
     heroTitle:"Votre catalogue en QR code, vos commandes sur WhatsApp.",
     heroLead:"Un catalogue beau et rapide en français et en arabe. Le client scanne, choisit ses produits ou services, et commande directement sur votre WhatsApp. Sans application à installer.",
     ctaCreate:"Créer mon catalogue gratuitement", ctaDemo:"Voir la démo",
@@ -18,8 +18,26 @@ const I18N = {
     hello:"Bonjour", iOrder:"je voudrais commander :", total:"Total",
     fImg:"URL de la photo (optionnel)", imgHelp:"Collez le lien direct d'une image déjà en ligne. Laissez vide si vous n'en avez pas.", imgWarnLong:"Attention : cette URL de photo est très longue, elle alourdira le lien et le QR code. Préférez un lien court.", imgWarnInvalid:"Cette URL de photo n'est pas valide (http/https) : elle sera ignorée.", searchPlaceholder:"Rechercher un produit ou service…", notePlaceholder:"Note pour la commande (optionnel) : sans piment, à emporter…", noteLabel:"Note", noResults:"Aucun résultat pour cette recherche."
   },
+  en: {
+    navDemo:"Demo", navBuilder:"Create my catalogue", navHow:"How it works", navPricing:"Pricing", navAccount:"My account",
+    eyebrow:"For every business, everywhere",
+    heroTitle:"Your catalogue as a QR code, your orders on WhatsApp.",
+    heroLead:"A beautiful, fast catalogue in French, English and Arabic. Customers scan, choose products or services, and order straight on your WhatsApp. No app to install.",
+    ctaCreate:"Create my catalogue for free", ctaDemo:"See the demo",
+    tick1:"French + English + Arabic", tick2:"Your currency", tick3:"WhatsApp ordering",
+    open:"Open", itemsWord:"item(s)", order:"Order on WhatsApp",
+    builderTitle:"Create your catalogue in 2 minutes",
+    builderLead:"Fill in your details, add your products or services, then share the link or print the QR code for your counter or tables.",
+    fName:"Business name", fCity:"City and specialty", fPhone:"WhatsApp number (international format)",
+    fDish:"Add a product or service", addDish:"+ Add", generate:"Generate my link and QR code",
+    shareTitle:"Your QR code", copy:"Copy the link",
+    shareNote:"Print this QR code and place it on your counter or tables.",
+    footer:"Made for every business, everywhere.", all:"All", copied:"Link copied!",
+    hello:"Hello", iOrder:"I would like to order:", total:"Total",
+    fImg:"Photo URL (optional)", imgHelp:"Paste the direct link to an image already online. Leave empty if you don't have one.", imgWarnLong:"Warning: this photo URL is very long and will make the link and QR code heavier. Prefer a short link.", imgWarnInvalid:"This photo URL is not valid (http/https): it will be ignored.", searchPlaceholder:"Search a product or service…", notePlaceholder:"Order note (optional): no chili, takeaway…", noteLabel:"Note", noResults:"No results for this search."
+  },
   ar: {
-    navDemo:"تجربة", navBuilder:"أنشئ قائمتي", eyebrow:"لجميع المحلات بالمغرب",
+    navDemo:"تجربة", navBuilder:"أنشئ كتالوجي", navHow:"كيف يعمل", navPricing:"الأسعار", navAccount:"حسابي", eyebrow:"لجميع المحلات بالمغرب",
     heroTitle:"قائمتك برمز QR، وطلباتك على واتساب.",
     heroLead:"قائمة جميلة وسريعة بالفرنسية والعربية. الزبون يمسح الرمز، يختار منتجاته أو خدماته، ويطلب مباشرة على واتساب. بدون تطبيق.",
     ctaCreate:"أنشئ قائمتي مجاناً", ctaDemo:"شاهد التجربة",
@@ -178,7 +196,10 @@ function renderTexts() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.getElementById("langToggle").textContent = lang === "fr" ? "العربية" : "Français";
+  document.querySelectorAll("[data-lang]").forEach(b => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+    b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+  });
   updateControlTexts();
 }
 
@@ -316,10 +337,9 @@ function syncBuilder() {
   document.getElementById("fPhone").value = menu.phone;
 }
 
-document.getElementById("langToggle").onclick = () => {
-  lang = lang === "fr" ? "ar" : "fr";
-  renderTexts(); renderMenu(); updateImgWarning();
-};
+document.querySelectorAll("[data-lang]").forEach(b => {
+  b.onclick = () => { lang = b.dataset.lang; renderTexts(); renderMenu(); updateImgWarning(); };
+});
 
 function updateImgWarning() {
   const input = document.getElementById("dishImg");
