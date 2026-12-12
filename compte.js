@@ -316,12 +316,19 @@
           '<button class="btn ghost" type="button" data-copy="' + esc(url) + '">Copier le lien</button>' +
           '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">Voir le catalogue</a>' +
           '<button class="btn primary" type="button" data-edit="' + esc(b.id) + '">✏️ Modifier le catalogue</button>' +
-          '<button class="btn ghost" type="button" data-print="' + esc(b.id) + '">🖨️ Affiche à imprimer</button>' +
+          '<button class="btn primary" type="button" data-poster="' + esc(b.id) + '">⬇️ Télécharger l\'affiche QR</button>' +
+          '<button class="btn ghost" type="button" data-print="' + esc(b.id) + '">🖨️ Imprimer l\'affiche</button>' +
           '<button class="btn ghost" type="button" data-delete-biz="' + esc(b.id) + '" data-name="' + esc(b.name) + '">🗑️ Supprimer le catalogue</button>' +
         "</div></article>";
     }).join("");
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-copy]"), function (btn) {
       btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy"), btn); });
+    });
+    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-poster]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var biz = list.filter(function (b) { return b.id === btn.getAttribute("data-poster"); })[0];
+        if (biz) downloadPoster(biz, btn);
+      });
     });
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-print]"), function (btn) {
       btn.addEventListener("click", function () {
@@ -353,6 +360,59 @@
     });
   }
 
+
+  function downloadPoster(biz, btn) {
+    var url = publicUrl(biz.slug);
+    var old = btn.textContent; btn.disabled = true; btn.textContent = "Préparation de l'affiche…";
+    var img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = function () {
+      try {
+        var W = 1080, H = 1440, c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        var x = c.getContext("2d");
+        x.fillStyle = "#fffaf2"; x.fillRect(0, 0, W, H);
+        x.fillStyle = "#0f766e"; x.fillRect(0, 0, W, 26); x.fillRect(0, H - 26, W, 26);
+        x.textAlign = "center"; x.fillStyle = "#14342f";
+        x.font = "800 72px system-ui, Arial, sans-serif";
+        wrapText(x, biz.name, W / 2, 150, W - 140, 82, 2);
+        if (biz.city) { x.font = "400 40px system-ui, Arial, sans-serif"; x.fillStyle = "#667"; x.fillText(biz.city, W / 2, 320); }
+        var qrSize = 720, qx = (W - qrSize) / 2, qy = 380;
+        x.fillStyle = "#ffffff"; roundRect(x, qx - 28, qy - 28, qrSize + 56, qrSize + 56, 36); x.fill();
+        x.strokeStyle = "#0f766e"; x.lineWidth = 10; roundRect(x, qx - 28, qy - 28, qrSize + 56, qrSize + 56, 36); x.stroke();
+        x.drawImage(img, qx, qy, qrSize, qrSize);
+        x.fillStyle = "#14342f"; x.font = "800 52px system-ui, Arial, sans-serif";
+        x.fillText("Scannez pour voir notre catalogue", W / 2, qy + qrSize + 130);
+        x.font = "700 48px system-ui, Arial, sans-serif";
+        x.fillText("امسح الرمز لعرض الكتالوج", W / 2, qy + qrSize + 205);
+        x.font = "400 34px system-ui, Arial, sans-serif"; x.fillStyle = "#555";
+        x.fillText("Scan to view our catalogue · Commande par WhatsApp", W / 2, qy + qrSize + 265);
+        x.font = "400 30px system-ui, Arial, sans-serif"; x.fillStyle = "#0f766e";
+        x.fillText(url, W / 2, H - 70);
+        var a = document.createElement("a");
+        a.download = "affiche-qr-" + biz.slug + ".png";
+        a.href = c.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); a.remove();
+        btn.textContent = "Affiche téléchargée ✓";
+      } catch (e) { btn.textContent = old; alert("Téléchargement impossible ici, utilisez Imprimer l'affiche."); }
+      setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2500);
+    };
+    img.onerror = function () { btn.disabled = false; btn.textContent = old; alert("QR introuvable, réessayez dans un instant."); };
+    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=900x900&margin=10&data=" + encodeURIComponent(url);
+  }
+  function roundRect(x, a, b, w, h, r) {
+    x.beginPath(); x.moveTo(a + r, b);
+    x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+    x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+  }
+  function wrapText(x, text, cx, y, maxW, lh, maxLines) {
+    var words = String(text).split(/\s+/), lines = [], line = "";
+    words.forEach(function (w) {
+      var t = line ? line + " " + w : w;
+      if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    lines.slice(0, maxLines).forEach(function (l, i) { x.fillText(l, cx, y + i * lh); });
+  }
   function printPoster(biz) {
     var url = publicUrl(biz.slug);
     var qr = "https://api.qrserver.com/v1/create-qr-code/?size=900x900&margin=20&data=" + encodeURIComponent(url);

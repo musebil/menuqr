@@ -45,6 +45,20 @@
   .btn.danger{background:#fdecea;color:#8c1d18;border:1px solid #f3c2bd}
   .check{display:flex;align-items:center;gap:8px;font-weight:600}
   .check input{width:20px;height:20px}
+
+  *{box-sizing:border-box}
+  html,body{overflow-x:hidden;max-width:100%}
+  .biz{max-width:100%;overflow:hidden}
+  .biz a{word-break:break-all;overflow-wrap:anywhere}
+  .biz .qr{max-width:min(220px,70vw);height:auto}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .actions .btn{flex:1 1 160px;text-align:center;justify-content:center}
+  @media(max-width:640px){
+    .account{padding:18px 14px 56px}
+    .card{padding:16px}
+    .actions .btn{flex:1 1 100%;min-height:48px}
+    input,select,textarea{font-size:16px}
+  }
 </style>
 </head>
 <body>
@@ -243,6 +257,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="compte.js?v=5"></script>
+<script src="compte.js?v=6"></script>
 </body>
 </html>
