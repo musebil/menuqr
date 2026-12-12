@@ -45,6 +45,7 @@
     if (digits.indexOf("00") === 0) return digits.slice(2); // 00… → international
     if (dial && digits.indexOf(dial) === 0 && digits.length > dial.length + 6)
       return digits;                                        // indicatif sans +
+    if (digits.length >= 11) return digits;                 // déjà international complet
     if (dial && digits.charAt(0) === "0") return dial + digits.slice(1); // local
     if (dial) return dial + digits;                         // local sans 0 initial
     return digits;
@@ -145,6 +146,7 @@
   async function onLoggedIn(user) {
     currentUser = user;
     renderSession();
+    var createdBizId = null;
     try {
       await ensureProfile();
       prefillFromLocal();
@@ -256,6 +258,7 @@
     }
     $("createSubmit").disabled = true;
     showMsg($("createMsg"), "Création en cours…", "info");
+    var createdBizId = null;
     try {
       await ensureProfile();
       var biz = await sb.from("businesses").insert({
@@ -266,6 +269,7 @@
         whatsapp: phone || null, plan: "gratuit", status: "actif"
       }).select().single();
       if (biz.error) throw biz.error;
+      createdBizId = biz.data.id;
 
       var cat = await sb.from("catalogues").insert({
         business_id: biz.data.id, title_fr: name, is_published: true
@@ -282,12 +286,16 @@
       showMsg($("createMsg"),
         "🎉 Commerce créé ! Votre lien permanent : " + publicUrl(slug) +
         " (" + items.length + " article(s)). Imprimez le QR ci-dessous, il ne changera plus.", "ok");
+      try { localStorage.removeItem("menuqr.catalogue.v1"); } catch (e) {}
       slugTouched = false;
       $("createForm").reset();
       $("importNote").textContent = "";
       await loadBusinesses();
     } catch (e) {
-      showMsg($("createMsg"), frError(e), "error");
+      if (createdBizId) {
+        try { await sb.from("businesses").delete().eq("id", createdBizId).eq("owner_id", currentUser.id); } catch (e2) {}
+      }
+      showMsg($("createMsg"), frError(e) + " Rien n'a été créé, vous pouvez réessayer avec la même adresse.", "error");
     } finally {
       $("createSubmit").disabled = false;
     }
@@ -342,9 +350,10 @@
         if (!confirm("Supprimer définitivement le catalogue « " + name + " » et tous ses articles ? Le lien et le QR ne fonctionneront plus.")) return;
         btn.disabled = true;
         try {
-          var del = await sb.from("businesses").delete().eq("id", btn.getAttribute("data-delete-biz")).eq("owner_id", currentUser.id);
+          var del = await sb.from("businesses").delete().eq("id", btn.getAttribute("data-delete-biz")).eq("owner_id", currentUser.id).select("id");
+          if (!del.error && !(del.data && del.data.length)) throw new Error("Suppression refusée : catalogue introuvable ou non autorisé.");
           if (del.error) throw del.error;
-          showMsg($("createMsg"), "Catalogue « " + name + " » supprimé.", "success");
+          showMsg($("createMsg"), "Catalogue « " + name + " » supprimé.", "ok");
           await loadBusinesses();
         } catch (e) {
           btn.disabled = false;
@@ -464,6 +473,7 @@
     return opt ? (opt.getAttribute("data-dial") || "") : "212";
   }
   function parsePrice(raw) {
+    if (!String(raw == null ? "" : raw).trim()) return null;
     var n = Number(String(raw == null ? "" : raw).trim().replace(",", "."));
     return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
   }
@@ -576,7 +586,8 @@
     var btn = card.querySelector("[data-save]");
     btn.disabled = true;
     try {
-      var res = await sb.from("items").update(data).eq("id", id);
+      var res = await sb.from("items").update(data).eq("id", id).select("id");
+      if (!res.error && !(res.data && res.data.length)) throw new Error("Modification refusée.");
       if (res.error) throw res.error;
       await loadEditorItems();
       editorOk("Article « " + data.name_fr + " » enregistré. Le catalogue public est à jour, le QR ne change pas.");
@@ -589,7 +600,8 @@
     var name = nameEl ? nameEl.value.trim() : "cet article";
     if (!window.confirm("Supprimer définitivement « " + name + " » du catalogue ?")) return;
     try {
-      var res = await sb.from("items").delete().eq("id", id);
+      var res = await sb.from("items").delete().eq("id", id).select("id");
+      if (!res.error && !(res.data && res.data.length)) throw new Error("Suppression refusée.");
       if (res.error) throw res.error;
       await loadEditorItems();
       editorOk("Article « " + name + " » supprimé.");

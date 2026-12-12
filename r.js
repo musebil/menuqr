@@ -195,25 +195,25 @@ async function load() {
   if (!cfg.url || !cfg.publishableKey) { stateKey = "error"; render(); return; }
 
   try {
-    const businesses = await restGet("businesses?slug=eq." + encodeURIComponent(slug) + "&select=*");
+    const businesses = await restGet("businesses?slug=eq." + encodeURIComponent(slug) + "&select=id,name,slug,city,country,currency,whatsapp,logo_url,status");
     if (!businesses.length) { stateKey = "notFound"; render(); return; }
     business = businesses[0];
 
     if (business.status && business.status !== "actif") { stateKey = "disabled"; render(); return; }
 
-    postEvent("scan");
 
     const catalogues = await restGet(
-      "catalogues?business_id=eq." + encodeURIComponent(business.id) + "&is_published=eq.true"
+      "catalogues?business_id=eq." + encodeURIComponent(business.id) + "&is_published=eq.true&select=id&order=created_at.asc&limit=1"
     );
     if (!catalogues.length) { stateKey = "empty"; render(); return; }
 
     items = await restGet(
       "items?catalogue_id=eq." + encodeURIComponent(catalogues[0].id) +
-      "&is_available=eq.true&order=sort_order"
+      "&is_available=eq.true&select=id,name_fr,name_ar,description_fr,description_ar,price_mad,category,photo_url,sort_order&order=sort_order"
     );
     if (!items.length) { stateKey = "empty"; render(); return; }
 
+    postEvent("scan");
     document.title = business.name + " — MenuQR";
     render();
   } catch (e) {
