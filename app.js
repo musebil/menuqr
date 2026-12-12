@@ -70,6 +70,33 @@ const DEFAULT_MENU = {
   ]
 };
 
+
+const CAT_I18N = {
+  "entrées":{en:"Starters",ar:"المقبلات"}, "entrees":{en:"Starters",ar:"المقبلات"},
+  "plats":{en:"Main dishes",ar:"الأطباق"}, "plat":{en:"Main dish",ar:"طبق"},
+  "desserts":{en:"Desserts",ar:"الحلويات"}, "dessert":{en:"Dessert",ar:"حلوى"},
+  "boissons":{en:"Drinks",ar:"المشروبات"}, "boisson":{en:"Drink",ar:"مشروب"},
+  "cafés":{en:"Coffees",ar:"القهوة"}, "café":{en:"Coffee",ar:"قهوة"}, "cafe":{en:"Coffee",ar:"قهوة"},
+  "thés":{en:"Teas",ar:"الشاي"}, "thé":{en:"Tea",ar:"شاي"},
+  "jus":{en:"Juices",ar:"العصائر"}, "salades":{en:"Salads",ar:"السلطات"},
+  "soupes":{en:"Soups",ar:"الشوربات"}, "pizzas":{en:"Pizzas",ar:"البيتزا"},
+  "burgers":{en:"Burgers",ar:"البرغر"}, "sandwichs":{en:"Sandwiches",ar:"السندويشات"},
+  "grillades":{en:"Grills",ar:"المشويات"}, "poissons":{en:"Fish",ar:"الأسماك"},
+  "viandes":{en:"Meats",ar:"اللحوم"}, "pâtes":{en:"Pasta",ar:"المعكرونة"},
+  "petit-déjeuner":{en:"Breakfast",ar:"الفطور"}, "petit déjeuner":{en:"Breakfast",ar:"الفطور"},
+  "viennoiseries":{en:"Pastries",ar:"المخبوزات"}, "pâtisseries":{en:"Pastries",ar:"الحلويات"},
+  "services":{en:"Services",ar:"الخدمات"}, "produits":{en:"Products",ar:"المنتجات"},
+  "divers":{en:"Other",ar:"أخرى"}, "autre":{en:"Other",ar:"أخرى"}, "autres":{en:"Other",ar:"أخرى"},
+  "nouveautés":{en:"New",ar:"الجديد"}, "promotions":{en:"Offers",ar:"العروض"},
+  "coiffure":{en:"Hair",ar:"الحلاقة"}, "beauté":{en:"Beauty",ar:"الجمال"},
+  "hommes":{en:"Men",ar:"الرجال"}, "femmes":{en:"Women",ar:"النساء"}, "enfants":{en:"Kids",ar:"الأطفال"}
+};
+function catLabel(c, l) {
+  if (l === "fr") return c;
+  const hit = CAT_I18N[String(c).trim().toLowerCase()];
+  return (hit && hit[l]) || c;
+}
+
 let lang = "fr";
 const STORAGE_KEY = "menuqr.catalogue.v1";
 const menuFromHash = loadMenuFromHash();
@@ -212,7 +239,7 @@ function renderMenu() {
   cats.forEach(cat => {
     const b = document.createElement("button");
     b.className = "cat" + (cat === activeCat ? " active" : "");
-    b.textContent = cat === "Tout" ? t("all") : cat;
+    b.textContent = cat === "Tout" ? t("all") : catLabel(cat, lang);
     b.onclick = () => { activeCat = cat; renderMenu(); };
     catsEl.appendChild(b);
   });
