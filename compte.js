@@ -367,7 +367,7 @@
     var img = new Image(); img.crossOrigin = "anonymous";
     img.onload = function () {
       try {
-        var W = 1080, H = 1560, c = document.createElement("canvas");
+        var W = 1080, H = 1680, c = document.createElement("canvas");
         c.width = W; c.height = H;
         var x = c.getContext("2d");
         x.fillStyle = "#fffaf2"; x.fillRect(0, 0, W, H);
