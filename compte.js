@@ -316,10 +316,27 @@
           '<button class="btn ghost" type="button" data-copy="' + esc(url) + '">Copier le lien</button>' +
           '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">Voir le catalogue</a>' +
           '<button class="btn primary" type="button" data-edit="' + esc(b.id) + '">✏️ Modifier le catalogue</button>' +
+          '<button class="btn ghost" type="button" data-delete-biz="' + esc(b.id) + '" data-name="' + esc(b.name) + '">🗑️ Supprimer le catalogue</button>' +
         "</div></article>";
     }).join("");
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-copy]"), function (btn) {
       btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy"), btn); });
+    });
+    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-delete-biz]"), function (btn) {
+      btn.addEventListener("click", async function () {
+        var name = btn.getAttribute("data-name");
+        if (!confirm("Supprimer définitivement le catalogue « " + name + " » et tous ses articles ? Le lien et le QR ne fonctionneront plus.")) return;
+        btn.disabled = true;
+        try {
+          var del = await sb.from("businesses").delete().eq("id", btn.getAttribute("data-delete-biz")).eq("owner_id", currentUser.id);
+          if (del.error) throw del.error;
+          showMsg($("createMsg"), "Catalogue « " + name + " » supprimé.", "success");
+          await loadBusinesses();
+        } catch (e) {
+          btn.disabled = false;
+          showMsg($("createMsg"), frError(e), "error");
+        }
+      });
     });
     Array.prototype.forEach.call($("bizList").querySelectorAll("[data-edit]"), function (btn) {
       btn.addEventListener("click", function () {
