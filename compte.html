@@ -59,13 +59,24 @@
     .actions .btn{flex:1 1 100%;min-height:48px}
     input,select,textarea{font-size:16px}
   }
+  .lang-switch{display:inline-flex;gap:4px;margin-inline-start:12px;vertical-align:middle}
+  .lang-switch button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--teal);
+    background:transparent;color:var(--teal);font-weight:700;cursor:pointer;font-size:.95rem}
+  .lang-switch button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  input[dir="ltr"]{text-align:left}
+  [dir="rtl"] .biz .actions .btn{text-align:center}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html">Menu<span class="brand-mark">QR</span></a>
   <nav aria-label="Navigation principale">
-    <a href="index.html">← Retour à l'accueil</a>
+    <a href="index.html" id="backHome">← Retour à l'accueil</a>
+    <span class="lang-switch" role="group" aria-label="Langue / Language / اللغة">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ar">عربي</button>
+    </span>
   </nav>
 </header>
 
@@ -81,7 +92,7 @@
 
   <!-- État de session -->
   <section class="card session-bar" id="sessionCard" hidden>
-    <p>Connecté en tant que <strong id="sessionEmail"></strong></p>
+    <p>Connecté en tant que <strong id="sessionEmail" dir="ltr"></strong></p>
     <button class="btn ghost" id="logoutBtn" type="button">Se déconnecter</button>
   </section>
 
@@ -95,7 +106,7 @@
     <form id="authForm" novalidate>
       <div class="form-grid">
         <label class="full" for="authEmail">Adresse email
-          <input id="authEmail" name="email" type="email" autocomplete="email" required
+          <input id="authEmail" dir="ltr" name="email" type="email" autocomplete="email" required
                  placeholder="vous@exemple.ma">
         </label>
         <label class="full" for="authPassword">Mot de passe
@@ -106,7 +117,28 @@
       </div>
       <p><button class="btn primary" id="authSubmit" type="submit">Se connecter</button></p>
     </form>
+    <p id="forgotRow"><button class="btn ghost" id="forgotBtn" type="button">Mot de passe oublié ?</button></p>
     <div id="authMsg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
+
+  <!-- Nouveau mot de passe (retour du lien email) -->
+  <section class="card" id="resetCard" hidden aria-labelledby="resetTitle">
+    <h2 id="resetTitle">Nouveau mot de passe</h2>
+    <p class="help">Choisissez un nouveau mot de passe pour votre compte commerçant.</p>
+    <form id="resetForm" novalidate>
+      <div class="form-grid">
+        <label class="full" for="resetPassword">Nouveau mot de passe
+          <input id="resetPassword" name="new-password" type="password" required minlength="6"
+                 autocomplete="new-password" placeholder="6 caractères minimum">
+        </label>
+        <label class="full" for="resetPassword2">Confirmez le mot de passe
+          <input id="resetPassword2" name="new-password-confirm" type="password" required minlength="6"
+                 autocomplete="new-password" placeholder="Le même mot de passe">
+        </label>
+      </div>
+      <p><button class="btn primary" id="resetSubmit" type="submit">Enregistrer le nouveau mot de passe</button></p>
+    </form>
+    <div id="resetMsg" class="msg" role="alert" aria-live="polite"></div>
   </section>
 
   <!-- Créer un commerce -->
@@ -167,16 +199,16 @@
           </select>
         </label>
         <label for="bizWhatsapp">Numéro WhatsApp des commandes
-          <input id="bizWhatsapp" name="whatsapp" type="tel" inputmode="tel"
+          <input id="bizWhatsapp" dir="ltr" name="whatsapp" type="tel" inputmode="tel"
                  autocomplete="tel" placeholder="Ex. : 0612345678 ou +33 6 12 34 56 78">
           <span class="help">Numéro local (06…) ou international (+indicatif…) acceptés,
             selon le pays choisi.</span>
         </label>
         <label class="full" for="bizSlug">Adresse de votre catalogue *
-          <input id="bizSlug" name="slug" type="text" required maxlength="60"
+          <input id="bizSlug" dir="ltr" name="slug" type="text" required maxlength="60"
                  pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="cafe-atlas"
                  aria-describedby="slugHelp slugState">
-          <span class="help" id="slugHelp">Votre lien public : <span id="slugPreview">r.html?votre-commerce</span>
+          <span class="help" id="slugHelp">Votre lien public : <span id="slugPreview" dir="ltr">r.html?votre-commerce</span>
             — minuscules, chiffres et tirets, 3 à 60 caractères.</span>
           <span class="slug-state" id="slugState" aria-live="polite"></span>
         </label>
@@ -214,7 +246,7 @@
           <select id="edCurrency"></select>
         </label>
         <label class="full" for="edWhatsapp">Numéro WhatsApp des commandes
-          <input id="edWhatsapp" type="tel" inputmode="tel" autocomplete="tel">
+          <input id="edWhatsapp" dir="ltr" type="tel" inputmode="tel" autocomplete="tel">
           <span class="help">Numéro local (06…) ou international (+indicatif…) acceptés,
             selon le pays choisi.</span>
         </label>
@@ -241,13 +273,13 @@
           <input id="addDescFr" type="text" maxlength="500">
         </label>
         <label for="addPrice">Prix *
-          <input id="addPrice" type="text" inputmode="decimal" required placeholder="Ex. : 15 ou 15,50">
+          <input id="addPrice" dir="ltr" type="text" inputmode="decimal" required placeholder="Ex. : 15 ou 15,50">
         </label>
         <label for="addCategory">Catégorie
           <input id="addCategory" type="text" maxlength="60" placeholder="Divers">
         </label>
         <label class="full" for="addPhoto">URL de la photo (optionnel)
-          <input id="addPhoto" type="url" maxlength="1000" placeholder="https://…">
+          <input id="addPhoto" dir="ltr" type="url" maxlength="1000" placeholder="https://…">
         </label>
       </div>
       <p><button class="btn primary" id="addItemSubmit" type="submit">Ajouter l'article</button></p>
@@ -257,6 +289,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="compte.js?v=9"></script>
+<script src="compte.js?v=11"></script>
 </body>
 </html>
