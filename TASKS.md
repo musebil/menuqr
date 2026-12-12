@@ -74,3 +74,15 @@ son responsable. Quand elle est terminée, on la coche.
 - [ ] Compte/public : choix pays+devise, prix dans la devise du commerce, interface FR/EN/AR
 - [ ] Page d'accueil : wording international (plus seulement Maroc/MAD), choix pays/devise dans le créateur gratuit
 - [ ] Pistache : textes EN + exemples de commerces hors Maroc
+
+## Mise à jour 2026-12-12 (nuit)
+
+- [x] Sésame — Supabase connecté (projet menuqrbase, eu-west-1, GitHub musebil), schéma + RLS + grants + international
+- [x] Sésame — Compte commerçant, Mes commerces, éditeur de catalogue, suppression article/catalogue
+- [x] Sésame — Catalogue public hébergé FR/EN/AR, catégories traduites, panier WhatsApp, événements scan/clic
+- [x] Sésame — Affiche QR téléchargeable (PNG) et imprimable (A4)
+- [x] Sésame + Bil — Mobile adaptatif FR/EN/AR, navigation visible, tarifs alignés sur le gratuit réel
+- [x] Bil — Premier commerce en ligne et testé (Dar Ennaji, Créteil)
+- [ ] Sésame — Tableau de bord admin branché en session réelle (rôle admin de Bil)
+- [ ] Pistache — Revue textes EN/AR des pages compte et catalogue
+- [ ] Équipe — Pro : photos hébergées, QR personnalisé, statistiques commerçant
