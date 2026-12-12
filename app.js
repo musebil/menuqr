@@ -2,11 +2,11 @@
 
 const I18N = {
   fr: {
-    navDemo:"Démo", navBuilder:"Créer mon catalogue", navHow:"Comment ça marche", navPricing:"Tarifs", navAccount:"Mon compte", eyebrow:"Pour tous les commerces du Maroc",
+    navDemo:"Démo", navBuilder:"Créer mon catalogue", navHow:"Comment ça marche", navPricing:"Tarifs", navAccount:"Mon compte", eyebrow:"Pour tous les commerces, partout",
     heroTitle:"Votre catalogue en QR code, vos commandes sur WhatsApp.",
     heroLead:"Un catalogue beau et rapide en français et en arabe. Le client scanne, choisit ses produits ou services, et commande directement sur votre WhatsApp. Sans application à installer.",
     ctaCreate:"Créer mon catalogue gratuitement", ctaDemo:"Voir la démo",
-    tick1:"Français + arabe", tick2:"Prix en dirhams", tick3:"Commande WhatsApp",
+    tick1:"Français + anglais + arabe", tick2:"Votre devise", tick3:"Commande WhatsApp",
     open:"Ouvert", itemsWord:"article(s)", order:"Commander sur WhatsApp",
     builderTitle:"Créez votre catalogue en 2 minutes",
     builderLead:"Remplissez, ajoutez vos produits ou services, puis partagez le lien ou imprimez le QR code pour votre comptoir ou vos tables.",
@@ -14,7 +14,7 @@ const I18N = {
     fDish:"Ajouter un produit ou service", addDish:"+ Ajouter", generate:"Générer mon lien et mon QR code",
     shareTitle:"Votre QR code", copy:"Copier le lien",
     shareNote:"Imprimez ce QR code et posez-le sur votre comptoir ou vos tables. Le lien contient votre catalogue : aucun compte nécessaire pour cette première version.",
-    footer:"Fait au Maroc, pour tous les commerces du Maroc.", all:"Tout", copied:"Lien copié !",
+    footer:"Fait pour tous les commerces, partout.", all:"Tout", copied:"Lien copié !",
     hello:"Bonjour", iOrder:"je voudrais commander :", total:"Total",
     fImg:"URL de la photo (optionnel)", imgHelp:"Collez le lien direct d'une image déjà en ligne. Laissez vide si vous n'en avez pas.", imgWarnLong:"Attention : cette URL de photo est très longue, elle alourdira le lien et le QR code. Préférez un lien court.", imgWarnInvalid:"Cette URL de photo n'est pas valide (http/https) : elle sera ignorée.", searchPlaceholder:"Rechercher un produit ou service…", notePlaceholder:"Note pour la commande (optionnel) : sans piment, à emporter…", noteLabel:"Note", noResults:"Aucun résultat pour cette recherche."
   },
@@ -37,11 +37,11 @@ const I18N = {
     fImg:"Photo URL (optional)", imgHelp:"Paste the direct link to an image already online. Leave empty if you don't have one.", imgWarnLong:"Warning: this photo URL is very long and will make the link and QR code heavier. Prefer a short link.", imgWarnInvalid:"This photo URL is not valid (http/https): it will be ignored.", searchPlaceholder:"Search a product or service…", notePlaceholder:"Order note (optional): no chili, takeaway…", noteLabel:"Note", noResults:"No results for this search."
   },
   ar: {
-    navDemo:"تجربة", navBuilder:"أنشئ كتالوجي", navHow:"كيف يعمل", navPricing:"الأسعار", navAccount:"حسابي", eyebrow:"لجميع المحلات بالمغرب",
+    navDemo:"تجربة", navBuilder:"أنشئ كتالوجي", navHow:"كيف يعمل", navPricing:"الأسعار", navAccount:"حسابي", eyebrow:"لجميع المحلات، في كل مكان",
     heroTitle:"قائمتك برمز QR، وطلباتك على واتساب.",
     heroLead:"قائمة جميلة وسريعة بالفرنسية والعربية. الزبون يمسح الرمز، يختار منتجاته أو خدماته، ويطلب مباشرة على واتساب. بدون تطبيق.",
     ctaCreate:"أنشئ قائمتي مجاناً", ctaDemo:"شاهد التجربة",
-    tick1:"فرنسية + عربية", tick2:"الأثمنة بالدرهم", tick3:"طلب عبر واتساب",
+    tick1:"فرنسية + إنجليزية + عربية", tick2:"عملتك", tick3:"طلب عبر واتساب",
     open:"مفتوح", itemsWord:"عنصر", order:"اطلب على واتساب",
     builderTitle:"أنشئ قائمتك في دقيقتين",
     builderLead:"املأ المعلومات، أضف منتجاتك أو خدماتك، ثم شارك الرابط أو اطبع رمز QR.",
@@ -49,7 +49,7 @@ const I18N = {
     fDish:"أضف منتجاً أو خدمة", addDish:"+ أضف", generate:"أنشئ الرابط ورمز QR",
     shareTitle:"رمز QR الخاص بك", copy:"انسخ الرابط",
     shareNote:"اطبع هذا الرمز وضعه على طاولاتك. الرابط يحتوي على قائمتك: لا حساب ضروري في هذه النسخة الأولى.",
-    footer:"صنع في المغرب، لجميع المحلات بالمغرب.", all:"الكل", copied:"تم نسخ الرابط!",
+    footer:"صنع لجميع المحلات، في كل مكان.", all:"الكل", copied:"تم نسخ الرابط!",
     hello:"السلام عليكم", iOrder:"أريد أن أطلب:", total:"المجموع",
     fImg:"رابط الصورة (اختياري)", imgHelp:"الصق الرابط المباشر لصورة موجودة على الإنترنت، أو اتركه فارغاً.", imgWarnLong:"تنبيه: رابط الصورة طويل جداً وسيثقل الرابط ورمز QR. يفضل رابط قصير.", imgWarnInvalid:"رابط الصورة غير صالح (http/https) وسيتم تجاهله.", searchPlaceholder:"ابحث عن منتج أو خدمة…", notePlaceholder:"ملاحظة للطلب (اختياري): بدون حار، للذهاب…", noteLabel:"ملاحظة", noResults:"لا توجد نتائج لهذا البحث."
   }
